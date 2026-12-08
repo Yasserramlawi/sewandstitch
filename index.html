@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sew & Stitch | Tailoring and alterations in Dubai Creek Harbour, Greens Souk and Al Manzil Downtown</title>
+<meta name="description" content="Alterations, custom tailoring and home service for men and women. Three branches in Emaar communities: Dubai Creek Harbour, Greens Souk and Al Manzil Downtown. Call or WhatsApp your nearest branch.">
+<meta name="theme-color" content="#0B0B0A">
+<meta property="og:title" content="Sew & Stitch | Your tailor, downstairs">
+<meta property="og:description" content="Alterations, custom tailoring and home service in Dubai Creek Harbour, Greens Souk and Al Manzil Downtown.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23EFE8DA'%3ES%26amp;S%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chalk: #0B0B0A;
+    --linen: #151513;
+    --cream: #EFE8DA;
+    --ink: #EFE8DA;
+    --ink-soft: rgba(239, 232, 218, .74);
+    --ink-faint: rgba(239, 232, 218, .46);
+    --hair: rgba(239, 232, 218, .14);
+    --thread: #C9AA6B;
+    --brass: #9C8558;
+    --wa: #1F7A55;
+    --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+    --sans: 'Raleway', system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 64px);
+    --max: 1240px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* woven cloth texture, very faint */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  }
+  ::selection { background: var(--thread); color: #0B0B0A; }
+  a { color: inherit; }
+  img, svg { display: block; }
+  .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .label {
+    font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .serif { font-family: var(--serif); font-optical-sizing: auto; }
+  em, .it { font-style: italic; }
+  h1 em, h2 em, h3 em, .num, .idx, .steps li::before { font-style: italic; }
+  h1, h2, h3 { font-weight: 400 !important; font-optical-sizing: auto; }
+  h1, .sec-head h2, .band-copy h2, .close h2 { letter-spacing: -.015em !important; }
+
+  /* ---------- stitch line: the page's signature ---------- */
+  .stitch {
+    height: 2px; width: 100%;
+    background-image: linear-gradient(90deg, var(--thread) 0 10px, transparent 10px 18px);
+    background-size: 18px 2px;
+    opacity: .85;
+  }
+  .stitch.ink { background-image: linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 18px); opacity: .25; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 26px;
+    border-radius: 999px; border: 1px solid var(--ink);
+    font: 500 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+    transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; }
+  .btn-solid { background: var(--ink); color: var(--chalk); }
+  .btn-solid:hover { background: var(--thread); border-color: var(--thread); color: #0B0B0A; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--cream); color: #0B0B0A; border-color: var(--cream); }
+  .btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+  .btn-wa:hover { background: #17644A; border-color: #17644A; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 11, 10, .82);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+  .nav-left { justify-self: start; }
+  .nav-right { justify-self: end; }
+  .brand { justify-self: center; }
+  .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .wordmark { display: block; height: 34px; width: auto; color: var(--ink); }
+  .foot-mark { height: 30px; margin-bottom: 6px; }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a.txt { text-decoration: none; font-size: 15px; color: var(--ink-soft); transition: color .3s; }
+  .nav-links a.txt:hover { color: var(--thread); }
+  .nav .btn { min-height: 42px; padding: 0 20px; font-size: 13px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: clamp(56px, 9vw, 120px) 0 0; }
+  .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: end; }
+  .hero-copy { grid-column: span 7; padding-bottom: 8px; }
+  .hero-side { max-width: 30em; margin-top: 34px; }
+  .hero-photo { grid-column: 9 / span 4; margin: 0; position: relative; }
+  .hero-photo img, .ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .hero-photo img { aspect-ratio: 4 / 5; max-height: 74vh; }
+  .hero-photo figcaption, .ph figcaption { margin-top: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(50px, 7.2vw, 108px); line-height: .98; letter-spacing: -.005em;
+    margin: 26px 0 0;
+  }
+  .hero h1 em { color: var(--thread); font-weight: 300; }
+  .hero-side p { margin: 0 0 28px; color: var(--ink-soft); font-size: 18px; font-weight: 300; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border: 1px solid var(--hair); border-radius: 999px;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--thread); display: block; }
+
+  /* tape measure */
+  .tape {
+    position: relative; margin-top: clamp(56px, 8vw, 96px);
+    height: 88px; background: #D9C69C;
+    border-top: 1px solid rgba(23,32,43,.25); border-bottom: 1px solid rgba(23,32,43,.25);
+    overflow: hidden;
+  }
+  .tape-track {
+    position: absolute; top: 0; left: 0; height: 100%; display: flex; width: max-content;
+    animation: slide 90s linear infinite;
+  }
+  .tape-seg {
+    position: relative; width: 1200px; height: 100%;
+    background-image:
+      linear-gradient(90deg, rgba(23,32,43,.7) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23,32,43,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23,32,43,.35) 1px, transparent 1px);
+    background-size: 120px 34px, 60px 22px, 12px 12px;
+    background-repeat: repeat-x;
+    background-position: 0 0, 0 0, 0 0;
+  }
+  .tape-seg span {
+    position: absolute; bottom: 12px;
+    font: 500 14px/1 var(--sans); color: #1A1814;
+  }
+  .tape-seg span.stop {
+    font: 500 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
+    background: #0B0B0A; color: #E8DCC0; padding: 6px 10px; border-radius: 3px; bottom: 14px;
+  }
+  @keyframes slide { to { transform: translateX(-2400px); } }
+
+  /* ---------- sections ---------- */
+  section { position: relative; z-index: 1; }
+  .sec { padding: clamp(80px, 11vw, 150px) 0; }
+  .sec-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; margin-bottom: clamp(48px, 6vw, 80px); }
+  .sec-head .label { grid-column: span 3; padding-top: 14px; }
+  .sec-head h2 {
+    grid-column: span 9; margin: 0;
+    font: 300 clamp(38px, 5.2vw, 72px)/1.02 var(--serif); letter-spacing: 0;
+  }
+  .sec-head h2 em { color: var(--thread); }
+
+  /* film */
+  .film { padding-top: clamp(56px, 8vw, 100px); }
+  .film-frame { position: relative; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--hair); }
+  .film-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .film-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 60px 24px 20px; background: linear-gradient(to top, rgba(0,0,0,.72), transparent); pointer-events: none; }
+  .film-cap .label { color: rgba(239,232,218,.85); }
+  .film-sound { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(239,232,218,.45); background: rgba(11,11,10,.45); color: var(--cream); font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .3s, color .3s; }
+  .film-sound:hover { background: var(--cream); color: #0B0B0A; }
+  .film-sound svg { width: 18px; height: 18px; }
+  .film-sound .wave { display: none; }
+  .film-sound[aria-pressed="true"] .wave { display: inline; }
+  .film-sound[aria-pressed="true"] .mute { display: none; }
+  @media (max-width: 720px) { .film-cap { padding: 40px 14px 12px; } .film-cap .label { display: none; } .film-frame { margin: 0 calc(var(--gutter) * -1); border-radius: 0; border-left: 0; border-right: 0; } }
+
+  /* gallery */
+  .gallery { padding-top: clamp(56px, 8vw, 100px); }
+  .gal-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; align-items: start; }
+  .ph { margin: 0; }
+  .g-wide img { aspect-ratio: 3 / 2; }
+  .g-tall img { aspect-ratio: 3 / 4.5; }
+  .g-tall.d1 { margin-top: 48px; }
+
+  /* services */
+  .svc-top { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: end; margin-bottom: 64px; }
+  .svc-photo { grid-column: span 6; }
+  .svc-photo img { aspect-ratio: 3 / 2; }
+  .svc-intro { grid-column: 8 / span 5; margin: 0; color: var(--ink-soft); font-weight: 300; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.55; }
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); }
+  .svc {
+    padding: 40px 28px 48px 0; border-right: 1px solid var(--hair);
+    display: flex; flex-direction: column;
+  }
+  .svc + .svc { padding-left: 28px; }
+  .svc:last-child { border-right: 0; padding-right: 0; }
+  .svc .num { font: 400 64px/1 var(--serif); color: var(--brass); margin-bottom: 36px; }
+  .svc h3 { margin: 0 0 14px; font: 400 28px/1.1 var(--serif); letter-spacing: 0; }
+  .svc p { margin: 0 0 26px; color: var(--ink-soft); font-weight: 300; }
+  .svc ul { list-style: none; margin: auto 0 0; padding: 0; }
+  .svc li { padding: 11px 0; border-top: 1px dashed var(--hair); font-size: 15px; display: flex; gap: 12px; }
+  .svc li::before { content: "+"; color: var(--thread); font-weight: 500; }
+  .for-both {
+    margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;
+    font: 400 clamp(22px, 2.4vw, 30px)/1.3 var(--serif); color: var(--ink-soft);
+  }
+  .for-both .stitch { flex: 1 1 120px; width: auto; }
+
+  /* home service band */
+  .band { background: #161513; color: var(--cream); overflow: hidden; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .band .label { color: rgba(243,238,228,.5); }
+  .band-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: start; }
+  .band-copy { grid-column: span 5; }
+  .band-copy h2 { margin: 22px 0 24px; font: 300 clamp(40px, 5.4vw, 76px)/1 var(--serif); letter-spacing: 0; }
+  .band-copy h2 em { color: var(--thread); }
+  .band-copy p { color: rgba(243,238,228,.72); font-weight: 300; margin: 0 0 32px; max-width: 30em; }
+  .band .btn-ghost { color: var(--cream); border-color: rgba(243,238,228,.45); }
+  .band .btn-ghost:hover { background: var(--cream); color: #0B0B0A; }
+  .band-photo { margin-top: 48px; max-width: 360px; }
+  .band-photo img { aspect-ratio: 4 / 5; }
+  .steps { grid-column: 7 / span 6; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li {
+    counter-increment: s; position: relative;
+    display: grid; grid-template-columns: 74px 1fr; gap: 8px 20px;
+    padding: 28px 0; border-top: 1px solid rgba(243,238,228,.14);
+  }
+  .steps li:last-child { border-bottom: 1px solid rgba(243,238,228,.14); }
+  .steps li::before {
+    content: "0" counter(s);
+    font: 400 40px/1 var(--serif); color: var(--thread); grid-row: span 2;
+  }
+  .steps b { font: 400 24px/1.2 var(--serif); }
+  .steps span { color: rgba(243,238,228,.66); font-weight: 300; font-size: 16px; }
+
+  /* branches */
+  .branches { display: grid; gap: 22px; }
+  .branch {
+    position: relative; display: grid; grid-template-columns: 110px 1.2fr 1fr; gap: 32px;
+    align-items: center;
+    background: #141412; border: 1px solid var(--hair); border-radius: 6px;
+    padding: 40px 44px;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .branch:hover { transform: translateY(-3px); box-shadow: 0 24px 60px -30px rgba(0,0,0,.9); border-color: rgba(201,170,107,.35); }
+  .branch::before {
+    content: ""; position: absolute; inset: 9px; border-radius: 3px; pointer-events: none;
+    border: 1.5px dashed rgba(201, 170, 107, .28);
+  }
+  .branch .idx { font: 400 88px/.8 var(--serif); color: var(--brass); }
+  .branch .where .label { color: var(--thread); }
+  .branch h3 { margin: 0 0 8px; font: 400 clamp(30px, 3.4vw, 44px)/1.02 var(--serif); letter-spacing: 0; }
+  .branch .addr { margin: 0; color: var(--ink-soft); font-weight: 300; font-size: 16px; }
+  .branch .btel { margin: 12px 0 0; font: 400 22px/1 var(--serif); }
+  .branch .btel a { text-decoration: none; color: var(--thread); }
+  .branch .btel a:hover { color: var(--ink); }
+  .branch .note { margin: 14px 0 0; font-size: 14px; color: var(--ink-faint); }
+  .branch .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .branch .acts .btn-ghost.map { grid-column: span 2; }
+  .branch .acts .btn { padding: 0 16px; font-size: 13px; }
+
+  /* closing */
+  .crop-reception { object-position: 46% 50%; }
+  .close { text-align: center; padding: clamp(90px, 12vw, 170px) 0; }
+  .close h2 { margin: 0 auto 18px; max-width: 13em; font: 300 clamp(42px, 6.4vw, 92px)/1 var(--serif); letter-spacing: -.005em; }
+  .close h2 em { color: var(--thread); }
+  .close p { color: var(--ink-soft); margin: 0 0 40px; font-weight: 300; }
+  .phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 56px; margin-bottom: 44px; }
+  .phones a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; font: 400 clamp(26px, 2.8vw, 38px)/1 var(--serif); }
+  .phones a span { font: 500 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--thread); }
+  .phones a:hover { color: var(--thread); }
+  .close .hero-ctas { justify-content: center; }
+
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--hair); padding: 34px 0 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; align-items: center; font-size: 14px; color: var(--ink-faint); }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--thread); }
+
+  /* whatsapp branch picker */
+  .wa-pick { width: min(520px, calc(100vw - 32px)); padding: 40px 36px 32px; border: 1px solid rgba(201,170,107,.35); border-radius: 8px; background: #141412; color: var(--cream); }
+  .wa-pick::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(4px); }
+  .wa-pick h2 { margin: 14px 0 26px; font: 400 32px/1.1 var(--serif); }
+  .wa-pick h2 em { color: var(--thread); font-style: italic; }
+  .wa-x { position: absolute; top: 10px; right: 12px; margin: 0; }
+  .wa-x button { background: none; border: 0; color: var(--ink-faint); font-size: 30px; line-height: 1; cursor: pointer; padding: 6px 10px; }
+  .wa-x button:hover { color: var(--cream); }
+  .wa-list { display: grid; gap: 10px; }
+  .wa-list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid var(--hair); border-radius: 6px; text-decoration: none; transition: background .3s, border-color .3s; }
+  .wa-list a:hover, .wa-list a:focus-visible { background: var(--wa); border-color: var(--wa); }
+  .wa-list span { font: 400 21px/1.1 var(--serif); }
+  .wa-list b { font: 500 13px/1 var(--sans); letter-spacing: .04em; color: var(--ink-soft); white-space: nowrap; }
+  .wa-list a:hover b { color: #fff; }
+  @media (max-width: 420px) { .wa-list a { flex-direction: column; align-items: flex-start; gap: 8px; } .wa-pick { padding: 36px 22px 24px; } }
+
+  /* mobile action bar */
+  .mbar { display: none; }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+  /* hero plays on load, never waits for scrolling */
+  .hero .rv { opacity: 1; transform: none; transition: none; animation: rise 1s var(--ease) both; }
+  .hero .rv.d1 { animation-delay: .1s; } .hero .rv.d2 { animation-delay: .22s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) and (min-width: 981px) {
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .svc:nth-child(2) { border-right: 0; padding-right: 0; }
+    .svc:nth-child(3) { padding-left: 0; }
+    .svc:nth-child(-n+2) { border-bottom: 1px solid var(--hair); }
+  }
+  @media (max-width: 1100px) { .nav-links { gap: 22px; } .nav-links a.txt { font-size: 14px; } }
+  @media (max-width: 980px) {
+    .hero-copy, .hero-photo { grid-column: span 12; }
+    .hero-photo img { max-height: 60vh; }
+    .sec-head .label, .sec-head h2 { grid-column: span 12; }
+    .sec-head .label { padding-top: 0; }
+    .services { grid-template-columns: 1fr; }
+    .svc-top { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+    .svc-photo, .svc-intro { grid-column: auto; }
+    .svc-photo img { aspect-ratio: 3 / 2; object-position: 50% 30%; }
+    .gal-grid { grid-template-columns: 1fr 1fr; }
+    .g-wide { grid-column: span 2; }
+    .g-tall.d1 { margin-top: 0; }
+    .svc, .svc + .svc { padding: 36px 0 40px; border-right: 0; border-bottom: 1px solid var(--hair); }
+    .svc .num { margin-bottom: 20px; }
+    .svc ul { margin-top: 0; }
+    .band-copy, .steps { grid-column: span 12; }
+    .branch { grid-template-columns: 1fr; gap: 18px; padding: 32px 28px; }
+    .branch .idx { font-size: 64px; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; padding-bottom: 76px; }
+    .nav-links a.txt, .nav-links .btn { display: none; }
+    .nav .wrap { height: 62px; }
+    .brand .wordmark { height: 30px; }
+    .hero-ctas .btn { flex: 1 1 100%; }
+    .chip { font-size: 10.5px; letter-spacing: .1em; padding: 8px 14px; gap: 10px; border-radius: 12px; line-height: 1.6; }
+    .chip i { flex: none; }
+    .tape { height: 72px; }
+    .branch { padding: 28px 22px; }
+    .branch .acts .btn { min-height: 50px; }
+    .steps li { grid-template-columns: 56px 1fr; }
+    .steps li::before { font-size: 32px; }
+    .mbar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11, 11, 10, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--hair);
+    }
+    .mbar .btn { min-height: 50px; padding: 0 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tape-track { animation: none; }
+    .rv, .hero .rv { opacity: 1; transform: none; transition: none; animation: none; }
+    .btn, .branch { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.22 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.6 2 2 0 0 1 3.1 1.4h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L7 9.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav-links nav-left" aria-label="Main">
+      <a class="txt" href="#services">Services</a>
+      <a class="txt" href="#home-service">Home service</a>
+      <a class="txt" href="#branches">Branches</a>
+      <a class="txt" href="https://my.sewandstitch.ae">My account</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="Sew &amp; Stitch, back to top"><svg class="wordmark" viewBox="0 0 5180 1000" role="img" aria-label="Sew &amp; Stitch"><path fill="currentColor" d="M270 754Q209 754 154.0 735.0Q99 716 64.5 681.0Q30 646 30 597Q30 567 50.0 549.0Q70 531 99 531Q136 531 158.0 554.0Q180 577 180 608Q180 608 172.5 610.5Q165 613 156.5 620.0Q148 627 145 643Q144 647 144.0 651.0Q144 655 144 659Q144 688 162.5 706.0Q181 724 209.0 732.5Q237 741 264 741Q285 741 312.5 735.0Q340 729 360.5 712.5Q381 696 381 666Q381 634 358.0 610.0Q335 586 298.0 566.0Q261 546 219.0 525.5Q177 505 139.0 481.5Q101 458 75.0 428.0Q49 398 44 357Q37 294 65.5 254.0Q94 214 145.5 195.0Q197 176 259 176Q310 176 355.0 193.0Q400 210 428.0 242.0Q456 274 456 319Q456 345 439.0 360.5Q422 376 396 376Q364 376 344.5 355.5Q325 335 325 309Q325 309 333.5 306.0Q342 303 350.5 291.5Q359 280 359 255Q359 225 332.0 207.5Q305 190 261 190Q221 190 191.5 207.0Q162 224 162 265Q162 299 185.5 324.0Q209 349 246.0 369.0Q283 389 325.0 408.0Q367 427 405.5 448.0Q444 469 470.0 496.0Q496 523 499 560Q507 622 476.5 665.5Q446 709 391.0 731.5Q336 754 270 754Z M778 754Q717 754 666.5 725.0Q616 696 586.0 647.0Q556 598 556 539Q556 480 586.0 431.5Q616 383 666.5 354.0Q717 325 778 325Q858 325 909.0 368.0Q960 411 960 490H700Q704 585 741.5 636.5Q779 688 836 688Q878 688 911.5 658.0Q945 628 961 581L972 583Q956 656 907.0 705.0Q858 754 778 754ZM700 480H826Q826 419 813.5 377.5Q801 336 772 336Q743 336 722.0 377.5Q701 419 700 480Z M1223 754 1012 336H1164L1285 588L1357 431L1309 336H1461L1582 588L1697 336H1708L1520 754L1363 443Z M2500 756Q2455 756 2413.5 735.0Q2372 714 2337 685Q2301 725 2255.0 739.0Q2209 753 2164 753Q2101 753 2051.5 723.0Q2002 693 1985 645Q1971 606 1978.0 566.5Q1985 527 2008.5 493.5Q2032 460 2069.0 439.5Q2106 419 2152 419Q2124 349 2131.0 291.0Q2138 233 2173.5 198.0Q2209 163 2268 163Q2320 163 2346.0 185.5Q2372 208 2374.0 242.5Q2376 277 2354.5 314.5Q2333 352 2289 383Q2304 414 2326.0 445.0Q2348 476 2376 507Q2382 457 2404.0 413.0Q2426 369 2458.5 342.0Q2491 315 2529 315Q2570 315 2598.5 343.5Q2627 372 2627 413Q2627 453 2598.5 482.0Q2570 511 2529 511Q2493 511 2466.0 487.5Q2439 464 2433 430Q2448 443 2466 443Q2485 443 2500.5 428.5Q2516 414 2516 390Q2516 371 2509.0 357.5Q2502 344 2487 344Q2471 344 2448.5 366.0Q2426 388 2408.0 427.0Q2390 466 2385 517Q2422 555 2462.0 584.0Q2502 613 2537.0 629.5Q2572 646 2593 648Q2615 650 2626.0 643.5Q2637 637 2641.5 630.0Q2646 623 2646 623L2655 625L2654 629Q2654 629 2645.5 648.5Q2637 668 2619.0 693.0Q2601 718 2571.5 737.0Q2542 756 2500 756ZM2285 373Q2317 352 2335.5 324.5Q2354 297 2358.0 271.0Q2362 245 2351.0 226.5Q2340 208 2313 204Q2283 199 2270.0 219.5Q2257 240 2257 268Q2257 291 2265.0 319.0Q2273 347 2285 373ZM2330 679Q2278 629 2232.0 563.0Q2186 497 2156 428Q2119 459 2119.0 508.5Q2119 558 2142 606Q2162 645 2195.5 669.5Q2229 694 2265.0 697.5Q2301 701 2330 679Z M3178 754Q3117 754 3062.0 735.0Q3007 716 2972.5 681.0Q2938 646 2938 597Q2938 567 2958.0 549.0Q2978 531 3007 531Q3044 531 3066.0 554.0Q3088 577 3088 608Q3088 608 3080.5 610.5Q3073 613 3064.5 620.0Q3056 627 3053 643Q3052 647 3052.0 651.0Q3052 655 3052 659Q3052 688 3070.5 706.0Q3089 724 3117.0 732.5Q3145 741 3172 741Q3193 741 3220.5 735.0Q3248 729 3268.5 712.5Q3289 696 3289 666Q3289 634 3266.0 610.0Q3243 586 3206.0 566.0Q3169 546 3127.0 525.5Q3085 505 3047.0 481.5Q3009 458 2983.0 428.0Q2957 398 2952 357Q2945 294 2973.5 254.0Q3002 214 3053.5 195.0Q3105 176 3167 176Q3218 176 3263.0 193.0Q3308 210 3336.0 242.0Q3364 274 3364 319Q3364 345 3347.0 360.5Q3330 376 3304 376Q3272 376 3252.5 355.5Q3233 335 3233 309Q3233 309 3241.5 306.0Q3250 303 3258.5 291.5Q3267 280 3267 255Q3267 225 3240.0 207.5Q3213 190 3169 190Q3129 190 3099.5 207.0Q3070 224 3070 265Q3070 299 3093.5 324.0Q3117 349 3154.0 369.0Q3191 389 3233.0 408.0Q3275 427 3313.5 448.0Q3352 469 3378.0 496.0Q3404 523 3407 560Q3415 622 3384.5 665.5Q3354 709 3299.0 731.5Q3244 754 3178 754Z M3666 346H3628V659Q3628 672 3631.0 682.5Q3634 693 3644 693Q3649 693 3653.0 687.0Q3657 681 3658 659L3666 660Q3666 699 3638.5 726.5Q3611 754 3572 754Q3534 754 3508.0 727.5Q3482 701 3482 664V346H3439V336H3490Q3550 334 3584.0 295.0Q3618 256 3618 194H3628V336H3666Z M3819 281Q3787 281 3764.0 258.0Q3741 235 3741 202Q3741 170 3764.0 147.0Q3787 124 3819 124Q3852 124 3875.0 147.0Q3898 170 3898 202Q3898 235 3875.0 258.0Q3852 281 3819 281ZM3746 744V336L3892 337V744Z M4175 346H4137V659Q4137 672 4140.0 682.5Q4143 693 4153 693Q4158 693 4162.0 687.0Q4166 681 4167 659L4175 660Q4175 699 4147.5 726.5Q4120 754 4081 754Q4043 754 4017.0 727.5Q3991 701 3991 664V346H3948V336H3999Q4059 334 4093.0 295.0Q4127 256 4127 194H4137V336H4175Z M4447 754Q4386 754 4335.5 725.0Q4285 696 4255.0 647.0Q4225 598 4225 539Q4225 481 4254.0 433.0Q4283 385 4332.5 355.5Q4382 326 4441 325Q4488 325 4526.5 339.5Q4565 354 4587.5 378.5Q4610 403 4610 434Q4610 460 4594.5 482.0Q4579 504 4544 504Q4517 504 4498.0 487.0Q4479 470 4479 454Q4479 454 4487.0 450.0Q4495 446 4503.0 434.0Q4511 422 4511 399Q4511 370 4494.0 353.0Q4477 336 4448 336Q4406 336 4387.5 376.5Q4369 417 4369 480Q4369 583 4407.5 635.5Q4446 688 4505 688Q4547 688 4580.5 658.0Q4614 628 4630 581L4641 583Q4625 656 4576.0 705.0Q4527 754 4447 754Z M4716 744V124H4862V412Q4877 392 4900.0 371.0Q4923 350 4952.5 335.0Q4982 320 5015 320Q5067 320 5098.5 347.0Q5130 374 5130 408V744H4984V405Q4984 364 4961.0 358.0Q4938 352 4910 376Q4904 381 4887.5 398.5Q4871 416 4862 429V744Z"/></svg></a>
+    <div class="nav-links nav-right">
+      <a class="btn btn-solid" href="#branches"><svg><use href="#i-call"/></svg>Call a branch</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="chip rv"><i></i><span>Creek&nbsp;Harbour · Greens&nbsp;Souk · Al&nbsp;Manzil&nbsp;Downtown</span></span>
+          <h1 class="rv d1">Your tailor<br>is <em>downstairs.</em></h1>
+          <div class="hero-side rv d2">
+            <p>Every tailoring service for men and women, from a quick hem to a suit or dress made from scratch. Three branches inside Emaar communities, so the nearest one is a short walk from your building.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-wa" href="#branches" data-wa="Hi Sew &amp; Stitch, I'd like to ask about "><svg><use href="#i-wa"/></svg>WhatsApp us</a>
+              <a class="btn btn-ghost" href="#branches">Find your branch<svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-photo rv d2">
+          <img src="img/shopfront.jpg" width="1065" height="1600" alt="The Sew &amp; Stitch shopfront, black sign over glass doors" fetchpriority="high">
+          <figcaption>Quality tailoring, alterations and home service</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tape" aria-hidden="true">
+      <div class="tape-track">
+        <div class="tape-seg">
+          <span style="left:6px">10</span><span style="left:126px">20</span><span style="left:246px">30</span>
+          <span class="stop" style="left:330px">Dubai Creek Harbour</span>
+          <span style="left:606px">60</span><span style="left:726px">70</span>
+          <span class="stop" style="left:792px">Greens Souk</span>
+          <span style="left:1086px">100</span>
+        </div>
+        <div class="tape-seg">
+          <span style="left:6px">110</span><span style="left:126px">120</span>
+          <span class="stop" style="left:212px">Souk Al Manzil</span>
+          <span style="left:486px">150</span><span style="left:606px">160</span>
+          <span class="stop" style="left:690px">Home service</span>
+          <span style="left:966px">190</span><span style="left:1086px">200</span>
+        </div>
+        <div class="tape-seg">
+          <span style="left:6px">10</span><span style="left:126px">20</span><span style="left:246px">30</span>
+          <span class="stop" style="left:330px">Dubai Creek Harbour</span>
+          <span style="left:606px">60</span><span style="left:726px">70</span>
+          <span class="stop" style="left:792px">Greens Souk</span>
+          <span style="left:1086px">100</span>
+        </div>
+        <div class="tape-seg">
+          <span style="left:6px">110</span><span style="left:126px">120</span>
+          <span class="stop" style="left:212px">Souk Al Manzil</span>
+          <span style="left:486px">150</span><span style="left:606px">160</span>
+          <span class="stop" style="left:690px">Home service</span>
+          <span style="left:966px">190</span><span style="left:1086px">200</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" aria-label="Inside Sew &amp; Stitch">
+    <div class="wrap">
+      <div class="film-frame rv">
+        <video id="film" src="video/shop-film.mp4" poster="video/shop-film-poster.jpg" muted loop playsinline preload="metadata" aria-label="A short film from inside Sew &amp; Stitch: the shopfront, reception, tailors fitting and stitching, pressing, and the thread wall"></video>
+        <div class="film-cap">
+          <span class="label">Inside Sew &amp; Stitch</span>
+          <button type="button" class="film-sound" id="film-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="mute" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound on</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap">
+      <div class="gal-grid">
+        <figure class="ph g-wide rv"><img src="img/workshop.jpg" width="1600" height="1065" loading="lazy" alt="Tailors at work at their machines in the Sew &amp; Stitch workshop"><figcaption>The workshop. Each tailor has a speciality.</figcaption></figure>
+        <figure class="ph g-tall rv d1"><img src="img/fitting.jpg" width="1065" height="1600" loading="lazy" alt="A tailor pinning the shoulder of a navy jacket on a dress form"><figcaption>Pinning a jacket fitting</figcaption></figure>
+        <figure class="ph g-tall rv d2"><img src="img/shirt-machine.jpg" width="1065" height="1600" loading="lazy" alt="A striped shirt being stitched on a sewing machine"><figcaption>Shirts, sewn in house</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label rv">What we do</span>
+        <h2 class="rv d1">Every tailoring job, men's and women's. <em>An expert for each one.</em></h2>
+      </div>
+
+      <div class="svc-top">
+        <figure class="ph svc-photo rv"><img src="img/reception.jpg" width="1600" height="1065" loading="lazy" alt="Smiling receptionist at the white marble front desk, under the line Your tailor, your way" class="crop-reception"></figure>
+        <p class="svc-intro rv d1">From a quick hem to a suit or a dress designed from scratch, there's nothing we send away. Each kind of work goes to the tailor who specialises in it, so your trousers, your suit and your evening dress are all in expert hands.</p>
+      </div>
+
+      <div class="services">
+        <article class="svc rv">
+          <div class="num">i.</div>
+          <h3>Alterations and repairs</h3>
+          <p>Bring in what doesn't fit quite right, everyday clothes or the pieces you save for occasions.</p>
+          <ul>
+            <li>Hems on trousers, skirts and dresses</li>
+            <li>Taking in and letting out</li>
+            <li>Sleeves, shoulders and waists</li>
+            <li>Zips, buttons, linings and tears</li>
+            <li>Resizing and restyling old favourites</li>
+          </ul>
+        </article>
+        <article class="svc rv d1">
+          <div class="num">ii.</div>
+          <h3>Menswear, made to measure</h3>
+          <p>Cut to your measurements, in the fabric and style you choose, with fittings until it sits right.</p>
+          <ul>
+            <li>Suits and blazers</li>
+            <li>Shirts and trousers</li>
+            <li>Kanduras</li>
+            <li>Wedding and occasion wear</li>
+            <li>Uniforms and workwear</li>
+          </ul>
+        </article>
+        <article class="svc rv d2">
+          <div class="num">iii.</div>
+          <h3>Womenswear, made to measure</h3>
+          <p>Designed with you, from a sketch or a photo, and fitted to you rather than to a size chart.</p>
+          <ul>
+            <li>Dresses and evening gowns</li>
+            <li>Abayas and kaftans</li>
+            <li>Women's suits, skirts and trousers</li>
+            <li>Bridal and occasion wear</li>
+            <li>Blouses and everyday pieces</li>
+          </ul>
+        </article>
+        <article class="svc rv d3">
+          <div class="num">iv.</div>
+          <h3>Home service</h3>
+          <p>No time to come in? We come to you in the community, then bring the finished piece back.</p>
+          <ul>
+            <li>Measuring at your home</li>
+            <li>Fittings at your door</li>
+            <li>Pickup and drop-off</li>
+            <li>Book on WhatsApp</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="for-both rv">
+        <span>If it's sewn, we can make it or fix it.</span>
+        <div class="stitch"></div>
+        <span>Ask us on WhatsApp.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="home-service">
+    <div class="wrap">
+      <div class="band-grid">
+        <div class="band-copy rv">
+          <span class="label">Home service</span>
+          <h2>Stay in.<br>We'll bring <em>the tape.</em></h2>
+          <p>For residents around our three branches, a tailor can come to your door. Send a message, pick a time, and we handle the rest.</p>
+          <a class="btn btn-ghost" href="#branches" data-wa="Hi Sew &amp; Stitch, I'd like to book a home visit. My area is "><svg><use href="#i-wa"/></svg>Book a home visit</a>
+          <figure class="ph band-photo"><img src="img/suit-machine.jpg" width="1065" height="1600" loading="lazy" alt="A dark suit fabric being stitched under a machine foot"></figure>
+        </div>
+        <ol class="steps rv d1">
+          <li><b>Message us</b><span>Tell us what you need and which community you live in.</span></li>
+          <li><b>We measure</b><span>At the branch or at your home, whichever suits you.</span></li>
+          <li><b>You try it on</b><span>A fitting to check every line before we finish.</span></li>
+          <li><b>Ready to wear</b><span>Collect it downstairs, or we bring it to your door.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="branches">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label rv">Our branches</span>
+        <h2 class="rv d1">Three neighbourhoods. <em>One standard.</em></h2>
+      </div>
+
+      <div class="branches">
+
+        <article class="branch rv">
+          <div class="idx">01</div>
+          <div class="where">
+            <h3>Creek Harbour</h3>
+            <p class="addr">South Podium, Dubai Creek Residences</p>
+            <p class="btel"><a href="tel:+97144476671">04 447 6671</a></p>
+          </div>
+          <div class="acts">
+            <a class="btn btn-wa" href="https://wa.me/971551861397?text=Hi%20Sew%20%26%20Stitch%2C%20I%27m%20near%20your%20Dubai%20Creek%20Harbour%20branch.%20" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn btn-solid" href="tel:+97144476671" aria-label="Call Creek Harbour on 04 447 6671"><svg><use href="#i-call"/></svg>Call</a>
+            <a class="btn btn-ghost map" href="https://www.google.com/maps/search/?api=1&amp;query=Sew%20and%20Stitch%20Dubai%20Creek%20Residence%20Dubai%20Creek%20Harbour" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Open in Maps</a>
+          </div>
+        </article>
+
+        <article class="branch rv">
+          <div class="idx">02</div>
+          <div class="where">
+            <h3>Greens Souk</h3>
+            <p class="addr">The Greens, Dubai</p>
+            <p class="btel"><a href="tel:+97145722884">04 572 2884</a></p>
+          </div>
+          <div class="acts">
+            <a class="btn btn-wa" href="https://wa.me/971553034417?text=Hi%20Sew%20%26%20Stitch%2C%20I%27m%20near%20your%20Greens%20Souk%20branch.%20" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn btn-solid" href="tel:+97145722884" aria-label="Call Greens Souk on 04 572 2884"><svg><use href="#i-call"/></svg>Call</a>
+            <a class="btn btn-ghost map" href="https://www.google.com/maps/search/?api=1&amp;query=Sew%20and%20Stitch%20Greens%20Souk%20The%20Greens%20Dubai" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Open in Maps</a>
+          </div>
+        </article>
+
+        <article class="branch rv">
+          <div class="idx">03</div>
+          <div class="where">
+            <h3>Souk Al Manzil</h3>
+            <p class="addr">Souk Al Manzil, Downtown Dubai</p>
+            <p class="btel"><a href="tel:+97145527528">04 552 7528</a></p>
+          </div>
+          <div class="acts">
+            <a class="btn btn-wa" href="https://wa.me/971559091076?text=Hi%20Sew%20%26%20Stitch%2C%20I%27m%20near%20your%20Souk%20Al%20Manzil%20branch.%20" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn btn-solid" href="tel:+97145527528" aria-label="Call Souk Al Manzil on 04 552 7528"><svg><use href="#i-call"/></svg>Call</a>
+            <a class="btn btn-ghost map" href="https://www.google.com/maps/search/?api=1&amp;query=Sew%20and%20Stitch%20Souk%20Al%20Manzil%20Downtown%20Dubai" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Open in Maps</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <span class="label rv" style="display:block;margin-bottom:22px">Your tailor, your way</span>
+      <h2 class="rv">Something that doesn't <em>quite fit?</em></h2>
+      <p class="rv d1">Call the branch nearest you, or message us on WhatsApp.</p>
+      <div class="phones rv d1">
+        <a href="tel:+97144476671"><span>Creek Harbour</span>04 447 6671</a>
+        <a href="tel:+97145722884"><span>Greens Souk</span>04 572 2884</a>
+        <a href="tel:+97145527528"><span>Souk Al Manzil</span>04 552 7528</a>
+      </div>
+      <div class="hero-ctas rv d2">
+        <a class="btn btn-wa" href="#branches" data-wa="Hi Sew &amp; Stitch, I'd like to ask about "><svg><use href="#i-wa"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><svg class="wordmark foot-mark" viewBox="0 0 5180 1000" role="img" aria-label="Sew &amp; Stitch"><path fill="currentColor" d="M270 754Q209 754 154.0 735.0Q99 716 64.5 681.0Q30 646 30 597Q30 567 50.0 549.0Q70 531 99 531Q136 531 158.0 554.0Q180 577 180 608Q180 608 172.5 610.5Q165 613 156.5 620.0Q148 627 145 643Q144 647 144.0 651.0Q144 655 144 659Q144 688 162.5 706.0Q181 724 209.0 732.5Q237 741 264 741Q285 741 312.5 735.0Q340 729 360.5 712.5Q381 696 381 666Q381 634 358.0 610.0Q335 586 298.0 566.0Q261 546 219.0 525.5Q177 505 139.0 481.5Q101 458 75.0 428.0Q49 398 44 357Q37 294 65.5 254.0Q94 214 145.5 195.0Q197 176 259 176Q310 176 355.0 193.0Q400 210 428.0 242.0Q456 274 456 319Q456 345 439.0 360.5Q422 376 396 376Q364 376 344.5 355.5Q325 335 325 309Q325 309 333.5 306.0Q342 303 350.5 291.5Q359 280 359 255Q359 225 332.0 207.5Q305 190 261 190Q221 190 191.5 207.0Q162 224 162 265Q162 299 185.5 324.0Q209 349 246.0 369.0Q283 389 325.0 408.0Q367 427 405.5 448.0Q444 469 470.0 496.0Q496 523 499 560Q507 622 476.5 665.5Q446 709 391.0 731.5Q336 754 270 754Z M778 754Q717 754 666.5 725.0Q616 696 586.0 647.0Q556 598 556 539Q556 480 586.0 431.5Q616 383 666.5 354.0Q717 325 778 325Q858 325 909.0 368.0Q960 411 960 490H700Q704 585 741.5 636.5Q779 688 836 688Q878 688 911.5 658.0Q945 628 961 581L972 583Q956 656 907.0 705.0Q858 754 778 754ZM700 480H826Q826 419 813.5 377.5Q801 336 772 336Q743 336 722.0 377.5Q701 419 700 480Z M1223 754 1012 336H1164L1285 588L1357 431L1309 336H1461L1582 588L1697 336H1708L1520 754L1363 443Z M2500 756Q2455 756 2413.5 735.0Q2372 714 2337 685Q2301 725 2255.0 739.0Q2209 753 2164 753Q2101 753 2051.5 723.0Q2002 693 1985 645Q1971 606 1978.0 566.5Q1985 527 2008.5 493.5Q2032 460 2069.0 439.5Q2106 419 2152 419Q2124 349 2131.0 291.0Q2138 233 2173.5 198.0Q2209 163 2268 163Q2320 163 2346.0 185.5Q2372 208 2374.0 242.5Q2376 277 2354.5 314.5Q2333 352 2289 383Q2304 414 2326.0 445.0Q2348 476 2376 507Q2382 457 2404.0 413.0Q2426 369 2458.5 342.0Q2491 315 2529 315Q2570 315 2598.5 343.5Q2627 372 2627 413Q2627 453 2598.5 482.0Q2570 511 2529 511Q2493 511 2466.0 487.5Q2439 464 2433 430Q2448 443 2466 443Q2485 443 2500.5 428.5Q2516 414 2516 390Q2516 371 2509.0 357.5Q2502 344 2487 344Q2471 344 2448.5 366.0Q2426 388 2408.0 427.0Q2390 466 2385 517Q2422 555 2462.0 584.0Q2502 613 2537.0 629.5Q2572 646 2593 648Q2615 650 2626.0 643.5Q2637 637 2641.5 630.0Q2646 623 2646 623L2655 625L2654 629Q2654 629 2645.5 648.5Q2637 668 2619.0 693.0Q2601 718 2571.5 737.0Q2542 756 2500 756ZM2285 373Q2317 352 2335.5 324.5Q2354 297 2358.0 271.0Q2362 245 2351.0 226.5Q2340 208 2313 204Q2283 199 2270.0 219.5Q2257 240 2257 268Q2257 291 2265.0 319.0Q2273 347 2285 373ZM2330 679Q2278 629 2232.0 563.0Q2186 497 2156 428Q2119 459 2119.0 508.5Q2119 558 2142 606Q2162 645 2195.5 669.5Q2229 694 2265.0 697.5Q2301 701 2330 679Z M3178 754Q3117 754 3062.0 735.0Q3007 716 2972.5 681.0Q2938 646 2938 597Q2938 567 2958.0 549.0Q2978 531 3007 531Q3044 531 3066.0 554.0Q3088 577 3088 608Q3088 608 3080.5 610.5Q3073 613 3064.5 620.0Q3056 627 3053 643Q3052 647 3052.0 651.0Q3052 655 3052 659Q3052 688 3070.5 706.0Q3089 724 3117.0 732.5Q3145 741 3172 741Q3193 741 3220.5 735.0Q3248 729 3268.5 712.5Q3289 696 3289 666Q3289 634 3266.0 610.0Q3243 586 3206.0 566.0Q3169 546 3127.0 525.5Q3085 505 3047.0 481.5Q3009 458 2983.0 428.0Q2957 398 2952 357Q2945 294 2973.5 254.0Q3002 214 3053.5 195.0Q3105 176 3167 176Q3218 176 3263.0 193.0Q3308 210 3336.0 242.0Q3364 274 3364 319Q3364 345 3347.0 360.5Q3330 376 3304 376Q3272 376 3252.5 355.5Q3233 335 3233 309Q3233 309 3241.5 306.0Q3250 303 3258.5 291.5Q3267 280 3267 255Q3267 225 3240.0 207.5Q3213 190 3169 190Q3129 190 3099.5 207.0Q3070 224 3070 265Q3070 299 3093.5 324.0Q3117 349 3154.0 369.0Q3191 389 3233.0 408.0Q3275 427 3313.5 448.0Q3352 469 3378.0 496.0Q3404 523 3407 560Q3415 622 3384.5 665.5Q3354 709 3299.0 731.5Q3244 754 3178 754Z M3666 346H3628V659Q3628 672 3631.0 682.5Q3634 693 3644 693Q3649 693 3653.0 687.0Q3657 681 3658 659L3666 660Q3666 699 3638.5 726.5Q3611 754 3572 754Q3534 754 3508.0 727.5Q3482 701 3482 664V346H3439V336H3490Q3550 334 3584.0 295.0Q3618 256 3618 194H3628V336H3666Z M3819 281Q3787 281 3764.0 258.0Q3741 235 3741 202Q3741 170 3764.0 147.0Q3787 124 3819 124Q3852 124 3875.0 147.0Q3898 170 3898 202Q3898 235 3875.0 258.0Q3852 281 3819 281ZM3746 744V336L3892 337V744Z M4175 346H4137V659Q4137 672 4140.0 682.5Q4143 693 4153 693Q4158 693 4162.0 687.0Q4166 681 4167 659L4175 660Q4175 699 4147.5 726.5Q4120 754 4081 754Q4043 754 4017.0 727.5Q3991 701 3991 664V346H3948V336H3999Q4059 334 4093.0 295.0Q4127 256 4127 194H4137V336H4175Z M4447 754Q4386 754 4335.5 725.0Q4285 696 4255.0 647.0Q4225 598 4225 539Q4225 481 4254.0 433.0Q4283 385 4332.5 355.5Q4382 326 4441 325Q4488 325 4526.5 339.5Q4565 354 4587.5 378.5Q4610 403 4610 434Q4610 460 4594.5 482.0Q4579 504 4544 504Q4517 504 4498.0 487.0Q4479 470 4479 454Q4479 454 4487.0 450.0Q4495 446 4503.0 434.0Q4511 422 4511 399Q4511 370 4494.0 353.0Q4477 336 4448 336Q4406 336 4387.5 376.5Q4369 417 4369 480Q4369 583 4407.5 635.5Q4446 688 4505 688Q4547 688 4580.5 658.0Q4614 628 4630 581L4641 583Q4625 656 4576.0 705.0Q4527 754 4447 754Z M4716 744V124H4862V412Q4877 392 4900.0 371.0Q4923 350 4952.5 335.0Q4982 320 5015 320Q5067 320 5098.5 347.0Q5130 374 5130 408V744H4984V405Q4984 364 4961.0 358.0Q4938 352 4910 376Q4904 381 4887.5 398.5Q4871 416 4862 429V744Z"/></svg>Dubai Creek Harbour · Greens Souk · Souk Al Manzil</span>
+    <span><a href="https://www.instagram.com/sewandstitch.ae/" target="_blank" rel="noopener">Instagram @sewandstitch.ae</a> · <a href="tel:+97144476671">Creek 04 447 6671</a> · <a href="tel:+97145722884">Greens 04 572 2884</a> · <a href="tel:+97145527528">Manzil 04 552 7528</a> · WhatsApp <a href="https://wa.me/971551861397" target="_blank" rel="noopener">Creek</a>, <a href="https://wa.me/971553034417" target="_blank" rel="noopener">Greens</a>, <a href="https://wa.me/971559091076" target="_blank" rel="noopener">Manzil</a> · <a href="https://my.sewandstitch.ae">My account</a></span>
+  </div>
+</footer>
+
+<dialog class="wa-pick" id="wa-pick" aria-labelledby="wa-pick-title">
+  <form method="dialog" class="wa-x"><button aria-label="Close">&times;</button></form>
+  <span class="label">WhatsApp</span>
+  <h2 id="wa-pick-title">Which branch is <em>nearest you?</em></h2>
+  <div class="wa-list">
+    <a href="#" data-num="971551861397" data-branch="Dubai Creek Harbour" target="_blank" rel="noopener"><span>Dubai Creek Harbour</span><b>+971 55 186 1397</b></a>
+    <a href="#" data-num="971553034417" data-branch="Greens Souk" target="_blank" rel="noopener"><span>Greens Souk</span><b>+971 55 303 4417</b></a>
+    <a href="#" data-num="971559091076" data-branch="Souk Al Manzil" target="_blank" rel="noopener"><span>Souk Al Manzil</span><b>+971 55 909 1076</b></a>
+  </div>
+</dialog>
+
+<div class="mbar" role="navigation" aria-label="Quick contact">
+  <a class="btn btn-solid" href="#branches" aria-label="Call a branch"><svg><use href="#i-call"/></svg>Call</a>
+  <a class="btn btn-wa" href="#branches" data-wa="Hi Sew &amp; Stitch, I'd like to ask about "><svg><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+<script>
+  (function () {
+    var v = document.getElementById('film'), btn = document.getElementById('film-sound');
+    if (!v) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { v.controls = true; } // no autoplay for people who turned motion off
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (x.isIntersecting) { if (!still || !v.muted) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+        else v.pause();
+      });
+    }, { threshold: 0.25 }) : null;
+    if (io) io.observe(v); else if (!still) v.play();
+    btn.addEventListener('click', function () {
+      v.muted = !v.muted;
+      btn.setAttribute('aria-pressed', String(!v.muted));
+      btn.querySelector('span').textContent = v.muted ? 'Sound on' : 'Sound off';
+      if (!v.muted) { v.currentTime = v.currentTime; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  })();
+  (function () {
+    var dlg = document.getElementById('wa-pick');
+    if (!dlg || typeof dlg.showModal !== 'function') return; // old browsers: buttons fall back to the branch list
+    var msg = '';
+    document.querySelectorAll('[data-wa]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); msg = b.getAttribute('data-wa'); dlg.showModal(); });
+    });
+    dlg.querySelectorAll('.wa-list a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var text = msg.indexOf('home visit') > -1 ? msg : msg.replace("I'd like to ask about", "I'm near your " + a.dataset.branch + " branch. I'd like to ask about");
+        a.href = 'https://wa.me/' + a.dataset.num + '?text=' + encodeURIComponent(text);
+        setTimeout(function () { dlg.close(); }, 50);
+      });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+  (function () {
+    var els = document.querySelectorAll('.rv:not(.hero .rv)');
+    // safety net: never leave content hidden if the observer is slow to fire
+    setTimeout(function () { els.forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); }); }, 1200);
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>

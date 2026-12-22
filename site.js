@@ -1,4 +1,4 @@
-/* Sew & Stitch: the opening stitch, the film, the lit statement, the craft swatches, the order scene, the tilt,
+/* Sew & Stitch: the opening stitch, the film, the lit statement, the craft swatches, the steps, the tilt,
    the sign, the thread and the cursor. Everything checks reduced motion and touch, and the page reads whole without it. */
 (function () {
   var root = document.documentElement;
@@ -63,26 +63,12 @@
     words.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
   };
 
-  /* the order scene: four steps over the pinned section; the photograph, the step and the app follow */
-  var order = $('[data-order]');
-  var pics = order ? $$('.order__pics img', order) : [], steps = order ? $$('.order__steps li', order) : [], track = order ? $$('.ph-track li', order) : [];
-  var cur = -1;
-  var setStep = function (k) {
-    if (k === cur) return; cur = k;
-    pics.forEach(function (im, i) { im.classList.toggle('is-on', i === k); im.classList.toggle('was-on', i < k); });
-    steps.forEach(function (li, i) { li.classList.toggle('is-on', i === k); });
-    // the app: received is done from the start; cutting, sewing, fitting, ready follow the steps
-    track.forEach(function (li, i) { li.classList.toggle('is-done', i <= k); li.classList.toggle('is-now', i === k + 1); });
-    if (k === 3) { track[4].classList.add('is-now'); track[4].classList.remove('is-done'); track.forEach(function (li, i) { if (i < 4) { li.classList.add('is-done'); li.classList.remove('is-now'); } }); }
-    order.classList.toggle('is-ready', k === 3);
-  };
-  var orderScroll = function () {
-    if (!order || reduce) return;
-    var r = order.getBoundingClientRect();
-    var p = clamp(-r.top / (r.height - innerHeight), 0, .999);
-    setStep(Math.floor(p * 4));
-  };
-  if (order) setStep(0);
+  /* how a piece is made: the stitched line draws and the four steps arrive once, when the row comes into view */
+  var stepsRow = $('[data-steps]');
+  if (stepsRow) {
+    if (reduce || !('IntersectionObserver' in window)) stepsRow.classList.add('is-in');
+    else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { stepsRow.classList.add('is-in'); o.disconnect(); } }, { threshold: .2 }).observe(stepsRow);
+  }
 
   /* the app phone turns toward the pointer */
   var stage = $('[data-tilt]'), tphone = stage && $('.phone', stage);
@@ -165,7 +151,7 @@
   }
 
   var raf = 0;
-  var tick = function () { raf = 0; onScroll(); litWords(); orderScroll(); if (typeof drawThread === 'function') drawThread(); };
+  var tick = function () { raf = 0; onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); };
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   tick();
 })();

@@ -1,4 +1,4 @@
-/* Sew & Stitch: the opening stitch, the film, the lit statement, the craft row on its tape, the order scene, the tilt,
+/* Sew & Stitch: the opening stitch, the film, the lit statement, the craft swatches, the order scene, the tilt,
    the sign, the thread and the cursor. Everything checks reduced motion and touch, and the page reads whole without it. */
 (function () {
   var root = document.documentElement;
@@ -62,38 +62,6 @@
     var n = Math.round(p * words.length);
     words.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
   };
-
-  /* the craft: vertical scroll slides the row of work sideways, the tape measure runs with it,
-     and each photograph drifts inside its frame */
-  var craft = $('[data-craft]'), ctrack = craft && $('[data-track]', craft), ruler = craft && $('[data-ruler]', craft);
-  var cpics = craft ? $$('.cut__pic img', craft) : [], travel = 0;
-  var craftSize = function () {
-    if (!craft || reduce) return;
-    travel = Math.max(0, ctrack.scrollWidth - innerWidth);
-    craft.style.setProperty('--craft-h', (innerHeight + travel) + 'px');
-    if (ruler && !ruler.childElementCount) {
-      var html = '';
-      for (var i = 1; i < 60; i++) html += '<span style="left:' + (i * 100) + 'px">' + (i * 10) + '</span>';
-      ruler.innerHTML = html;
-    }
-  };
-  var craftScroll = function () {
-    if (!craft || reduce || !travel) return;
-    var r = craft.getBoundingClientRect();
-    if (r.bottom < -50 || r.top > innerHeight + 50) return;
-    var x = clamp(-r.top, 0, travel);
-    ctrack.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
-    if (ruler) ruler.style.transform = 'translate3d(' + (-x * 1.25) + 'px,0,0)';
-    cpics.forEach(function (im) {
-      var b = im.parentNode.getBoundingClientRect();
-      var c = clamp((b.left + b.width / 2) / innerWidth, -0.2, 1.2);
-      im.style.setProperty('--px', (-13.8 * clamp(c, 0, 1)) + '%');
-    });
-  };
-  craftSize();
-  addEventListener('load', function () { craftSize(); craftScroll(); });
-  var lastW = innerWidth;
-  addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; craftSize(); craftScroll(); });
 
   /* the order scene: four steps over the pinned section; the photograph, the step and the app follow */
   var order = $('[data-order]');
@@ -197,7 +165,7 @@
   }
 
   var raf = 0;
-  var tick = function () { raf = 0; onScroll(); litWords(); craftScroll(); orderScroll(); if (typeof drawThread === 'function') drawThread(); };
+  var tick = function () { raf = 0; onScroll(); litWords(); orderScroll(); if (typeof drawThread === 'function') drawThread(); };
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   tick();
 })();

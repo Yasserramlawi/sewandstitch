@@ -178,6 +178,18 @@
 
   /* motion: the tapes, the drifting photographs and the hero, all read from the scroll */
   var tapes = $$('[data-tape]'), tapeBox = $('.tape'), drift = $$('.story__pic img, .step__pic img'), heroIn = $('.hero__in'), film = $('.hero__film');
+  /* the tapes ease after the scroll instead of jumping with it, moved by transform only */
+  var tapeRuns = tapes.map(function (t) { return { el: $('.tape__run', t), dir: +t.getAttribute('data-tape'), x: null, to: 0 }; }), tapeLoop = 0;
+  var tapeStep = function () {
+    tapeLoop = 0; var busy = false;
+    tapeRuns.forEach(function (o) {
+      if (o.x === null) o.x = o.to;
+      o.x += (o.to - o.x) * .09;
+      if (Math.abs(o.to - o.x) > .15) busy = true; else o.x = o.to;
+      o.el.style.transform = 'translate3d(' + o.x.toFixed(2) + 'px,0,0)';
+    });
+    if (busy) tapeLoop = requestAnimationFrame(tapeStep);
+  };
   var moveAll = function () {
     if (reduce) return;
     var vh = innerHeight;
@@ -185,7 +197,8 @@
       var r = tapeBox.getBoundingClientRect();
       if (r.bottom > -100 && r.top < vh + 100) {
         var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-        tapes.forEach(function (t) { var dir = +t.getAttribute('data-tape'); t.style.setProperty('--tx', (dir > 0 ? -200 - p * 900 : -1100 + p * 900).toFixed(1) + 'px'); });
+        tapeRuns.forEach(function (o) { o.to = o.dir > 0 ? -200 - p * 900 : -1100 + p * 900; });
+        if (!tapeLoop) tapeLoop = requestAnimationFrame(tapeStep);
       }
     }
     drift.forEach(function (im) {
@@ -220,35 +233,19 @@
     svcs.forEach(function (it) { so.observe(it); });
   } else svcs.forEach(function (it) { it.classList.add('is-in'); });
 
-  /* the tailors: a seam sews down the proof as you read it */
-  var seam = $('[data-seam]'), proofs = seam ? $$('li', seam) : [];
-  if (seam && reduce) { seam.classList.add('is-still'); seam.style.setProperty('--sp', 1); }
-
-  /* the tailors: the loupe glides on its own until a pointer or finger takes it */
-  var lens = $('[data-lens]'), loupe = lens && $('.tlr__loupe', lens), lensImg = lens && $('img', lens), held = false, lensOn = false;
-  var placeLoupe = function (x, y) {
-    if (!lens) return;
-    var w = lens.clientWidth, h = lens.clientHeight, d = loupe.offsetWidth, z = 2.4;
-    var iw = lensImg.naturalWidth || 1050, ih = lensImg.naturalHeight || 591, sc = Math.max(w / iw, h / ih), dw = iw * sc, dh = ih * sc, ox = (w - dw) / 2, oy = (h - dh) / 2;
-    loupe.style.setProperty('--lx', x + 'px'); loupe.style.setProperty('--ly', y + 'px');
-    loupe.style.backgroundSize = (dw * z) + 'px ' + (dh * z) + 'px';
-    loupe.style.backgroundPosition = (-(x - ox) * z + d / 2) + 'px ' + (-(y - oy) * z + d / 2) + 'px';
-  };
-  if (lens && loupe) {
-    var lensAt = function (e) { var r = lens.getBoundingClientRect(); placeLoupe(clamp(e.clientX - r.left, 0, r.width), clamp(e.clientY - r.top, 0, r.height)); };
-    lens.addEventListener('pointermove', function (e) { held = true; lensAt(e); });
-    lens.addEventListener('pointerdown', function (e) { held = true; lensAt(e); });
-    lens.addEventListener('pointerleave', function () { held = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { lensOn = e[0].isIntersecting; }, { threshold: 0 }).observe(lens);
-    var glide = function (t) {
-      if (lensOn && !held) {
-        var w = lens.clientWidth, h = lens.clientHeight, k = reduce ? 0 : t / 1000;
-        placeLoupe(w * (.5 + .3 * Math.sin(k * .55)), h * (.5 + .26 * Math.sin(k * .9 + 1)));
-      }
-      if (!reduce) requestAnimationFrame(glide);
+  /* the tailors: the years count up and the rule fills to ten as the section comes in */
+  var yrs = $('[data-years]');
+  if (yrs) {
+    var yNum = $('[data-count]', yrs);
+    var yRun = function () {
+      yrs.classList.add('is-in');
+      if (reduce) { yrs.style.setProperty('--yf', 1); return; }
+      var t0 = 0;
+      var step = function (t) { if (!t0) t0 = t; var k = clamp((t - t0) / 1600, 0, 1), e = 1 - Math.pow(1 - k, 3); yNum.textContent = Math.round(e * 10); yrs.style.setProperty('--yf', e.toFixed(3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
     };
-    requestAnimationFrame(function () { placeLoupe(lens.clientWidth * .45, lens.clientHeight * .5); glide(0); });
-    addEventListener('load', function () { placeLoupe(lens.clientWidth * .45, lens.clientHeight * .5); });
+    if (!reduce && 'IntersectionObserver' in window) { yNum.textContent = '0'; new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); yRun(); } }, { threshold: .35 }).observe(yrs); }
+    else yRun();
   }
 
   var moveSvc = function () {
@@ -259,12 +256,6 @@
       if (r.top > vh || r.bottom < 0) { if (r.bottom < 0) it.style.setProperty('--p', 1); return; }
       it.style.setProperty('--p', clamp((vh * .95 - r.top) / (vh * .7), 0, 1).toFixed(3));
     });
-    if (seam) {
-      var s = seam.getBoundingClientRect();
-      var sp = clamp((vh * .6 - s.top) / s.height, 0, 1);
-      seam.style.setProperty('--sp', sp.toFixed(3));
-      proofs.forEach(function (li) { li.classList.toggle('is-lit', (li.offsetTop + 20) / s.height <= sp + .02); });
-    }
   };
 
 

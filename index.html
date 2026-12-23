@@ -17,8 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&family=Jost:wght@300..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="video/hero-poster.jpg">
-<link rel="stylesheet" href="site.css?v=1222d">
+<link rel="stylesheet" href="site.css?v=1223p">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://sewandstitch.ae/#org", "name": "Sew & Stitch", "url": "https://sewandstitch.ae/", "logo": "https://sewandstitch.ae/favicon.svg", "sameAs": ["https://www.instagram.com/sewandstitch.ae/"]}, {"@type": "LocalBusiness", "name": "Sew & Stitch Dubai Creek Harbour", "parentOrganization": {"@id": "https://sewandstitch.ae/#org"}, "image": "https://sewandstitch.ae/share.jpg", "telephone": "+97144476671", "url": "https://sewandstitch.ae/", "hasMap": "https://www.google.com/maps/search/?api=1&query=Sew%20%26%20Stitch%20-%20Dubai%20Creek%20Harbour&query_place_id=ChIJQY3YN0pnXz4R5uK6Lw9EQ3c", "address": {"@type": "PostalAddress", "streetAddress": "South Podium, Dubai Creek Residences", "addressLocality": "Dubai", "addressRegion": "Dubai Creek Harbour", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "$$"}, {"@type": "LocalBusiness", "name": "Sew & Stitch Greens Souk", "parentOrganization": {"@id": "https://sewandstitch.ae/#org"}, "image": "https://sewandstitch.ae/share.jpg", "telephone": "+97145722884", "url": "https://sewandstitch.ae/", "hasMap": "https://www.google.com/maps/search/?api=1&query=Sew%20%26%20Stitch%20-%20Greens%20Souk&query_place_id=ChIJ3zizEQBrXz4R7Nr9IAYIC08", "address": {"@type": "PostalAddress", "streetAddress": "Greens Centre", "addressLocality": "Dubai", "addressRegion": "The Greens", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "$$"}, {"@type": "LocalBusiness", "name": "Sew & Stitch Souk Al Manzil", "parentOrganization": {"@id": "https://sewandstitch.ae/#org"}, "image": "https://sewandstitch.ae/share.jpg", "telephone": "+97145527528", "url": "https://sewandstitch.ae/", "hasMap": "https://www.google.com/maps/search/?api=1&query=Sew%20%26%20Stitch%20Downtown%20-%20Souk%20Al%20Manzil&query_place_id=ChIJuVbvAnppXz4RJq3TCzBC4OY", "address": {"@type": "PostalAddress", "streetAddress": "Souk Al Manzil, Emaar Boulevard", "addressLocality": "Dubai", "addressRegion": "Downtown Dubai", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "$$"}]}</script>
 
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.ssReady)document.documentElement.classList.remove('js','intro-on')},4000);try{if(sessionStorage.getItem('ss-intro')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}</script>
@@ -36,9 +35,11 @@
   <a class="skip" href="#main">Skip to content</a>
   <a class="nav__logo" href="#top" aria-label="Sew &amp; Stitch, back to top"><svg viewBox="0 0 5180 1000" aria-hidden="true"><use href="#wm"/></svg></a>
   <nav class="nav__links" aria-label="Main">
+    <a href="#services">Services</a>
     <a href="#craft">Craft</a>
     <a href="#order">Workroom</a>
     <a href="#app">App</a>
+    <a href="#brands">For brands</a>
     <a href="#branches">Branches</a>
   </nav>
   <div class="nav__end">
@@ -48,40 +49,74 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-h">
-    <div class="hero__film" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg"><source src="video/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="video/hero.mp4" type="video/mp4"></video>
+  <section class="hero hero--cover" id="top" aria-labelledby="hero-h" data-cover>
+    <h1 id="hero-h" class="hero__h cover__h"><span class="ln cover__l1"><span>Your tailor,</span></span><span class="ln cover__l2"><span>your <em>way</em></span></span></h1>
+    <div class="cover__stage" aria-hidden="true">
+      <span class="cover__floor"></span>
+      <img class="cover__g is-on" src="img/cut/gown.webp?v=2" alt="" width="575" height="1036" fetchpriority="high">
+      <img class="cover__g" src="img/cut/suit.webp?v=1" alt="" width="342" height="1100">
+      <img class="cover__g" src="img/cut/kaftan.webp?v=2" alt="" width="487" height="1176">
+      <img class="cover__g" src="img/cut/kandura.webp?v=1" alt="" width="433" height="1100">
+      <img class="cover__g" src="img/cut/blue.webp?v=2" alt="" width="216" height="1001">
+      <span class="cover__seam"></span>
     </div>
-    <div class="hero__in">
-      <h1 id="hero-h" class="hero__h"><span class="ln"><span>Your tailor,</span></span><span class="ln"><span>your <em>way</em></span></span></h1>
-      <div class="hero__foot">
-        <p class="hero__lead">Suits, wedding dresses, abayas and alterations, cut and fitted the traditional way by specialist tailors in our own Dubai workroom.</p>
-        <div class="hero__btns">
-          <a class="btn btn--light" href="#branches" data-magnet><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp your branch</span></a>
-          <a class="btn btn--line" href="#craft" data-magnet><span>See the craft</span></a>
-        </div>
+    <div class="hero__foot cover__foot">
+      <p class="hero__lead hero__lead--svc"><b>Alterations</b><span aria-hidden="true">|</span><b>Custom Design</b><span aria-hidden="true">|</span><b>Home Service</b></p>
+      <div class="hero__btns">
+        <a class="btn btn--dark" href="#branches" data-magnet><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp your branch</span></a>
+        <a class="btn btn--ink-line" href="#services" data-magnet><span>See our services</span></a>
       </div>
     </div>
-    <button class="hero__pause" type="button" aria-pressed="false" data-pause aria-label="Pause the film"><span></span><span></span></button>
   </section>
 
   <section class="say" aria-label="About Sew &amp; Stitch">
     <p class="say__text" data-words>A good garment starts with chalk on cloth and a tailor who knows the cut. Every piece is measured on you, cut by hand and fitted until it sits right.</p>
   </section>
 
+  <div class="tape" aria-hidden="true">
+    <div class="tape__strip tape__strip--back" data-tape="-1"><div class="tape__run"><span class="tape__n">40</span><span class="tape__n">41</span><span class="tape__w">Suits</span><span class="tape__n">43</span><span class="tape__n">44</span><span class="tape__w">Wedding dresses</span><span class="tape__n">46</span><span class="tape__n">47</span><span class="tape__w">Abayas <em>&amp;</em> kaftans</span><span class="tape__n">49</span><span class="tape__n">50</span><span class="tape__w">Alterations</span><span class="tape__n">52</span><span class="tape__n">53</span><span class="tape__w">At your door</span><span class="tape__n">40</span><span class="tape__n">41</span><span class="tape__w">Suits</span><span class="tape__n">43</span><span class="tape__n">44</span><span class="tape__w">Wedding dresses</span><span class="tape__n">46</span><span class="tape__n">47</span><span class="tape__w">Abayas <em>&amp;</em> kaftans</span><span class="tape__n">49</span><span class="tape__n">50</span><span class="tape__w">Alterations</span><span class="tape__n">52</span><span class="tape__n">53</span><span class="tape__w">At your door</span><span class="tape__n">40</span><span class="tape__n">41</span><span class="tape__w">Suits</span><span class="tape__n">43</span><span class="tape__n">44</span><span class="tape__w">Wedding dresses</span><span class="tape__n">46</span><span class="tape__n">47</span><span class="tape__w">Abayas <em>&amp;</em> kaftans</span><span class="tape__n">49</span><span class="tape__n">50</span><span class="tape__w">Alterations</span><span class="tape__n">52</span><span class="tape__n">53</span><span class="tape__w">At your door</span></div></div>
+    <div class="tape__strip" data-tape="1"><div class="tape__run"><span class="tape__n">10</span><span class="tape__n">11</span><span class="tape__w">Measured on <em>you</em></span><span class="tape__n">13</span><span class="tape__n">14</span><span class="tape__w">Cut by hand</span><span class="tape__n">16</span><span class="tape__n">17</span><span class="tape__w">Fitted until it sits <em>right</em></span><span class="tape__n">19</span><span class="tape__n">20</span><span class="tape__w">Pressed and checked</span><span class="tape__n">10</span><span class="tape__n">11</span><span class="tape__w">Measured on <em>you</em></span><span class="tape__n">13</span><span class="tape__n">14</span><span class="tape__w">Cut by hand</span><span class="tape__n">16</span><span class="tape__n">17</span><span class="tape__w">Fitted until it sits <em>right</em></span><span class="tape__n">19</span><span class="tape__n">20</span><span class="tape__w">Pressed and checked</span><span class="tape__n">10</span><span class="tape__n">11</span><span class="tape__w">Measured on <em>you</em></span><span class="tape__n">13</span><span class="tape__n">14</span><span class="tape__w">Cut by hand</span><span class="tape__n">16</span><span class="tape__n">17</span><span class="tape__w">Fitted until it sits <em>right</em></span><span class="tape__n">19</span><span class="tape__n">20</span><span class="tape__w">Pressed and checked</span></div></div>
+  </div>
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h" class="trust__h">Trusted where Dubai <em>shops</em></h2>
     <ul class="trust__list">
       <li data-reveal-line><span class="trust__name">Bloomingdale&rsquo;s</span><span class="trust__what">Tailoring partner.</span></li>
       <li data-reveal-line><span class="trust__name">Emaar</span><span class="trust__what">Home to all three of our branches.</span></li>
     </ul>
-    <p class="trust__more">In-house tailoring for stores and brands. <a class="ulink" href="https://wa.me/971551861397?text=Hi%20Sew%20%26%20Stitch%2C%20I%27d%20like%20to%20talk%20about%20an%20in-store%20tailor%20for%20our%20brand." target="_blank" rel="noopener">Talk to us<span class="sr"> on WhatsApp (opens WhatsApp)</span></a></p>
   </section>
 
+  <section class="svc" id="services" aria-labelledby="svc-h">
+    <div class="svc__head">
+      <h2 id="svc-h">Three ways we <em>work</em></h2>
+    </div>
+    <article class="svc__item" data-svc>
+      <div class="svc__piece"><svg viewBox="0 0 400 500" role="img" aria-label="A trouser pattern piece holding a photo of a tailor pinning a hem"><defs><clipPath id="cp-a" clipPathUnits="userSpaceOnUse"><path d="M110 30 L290 30 Q300 90 322 132 L302 470 L182 470 L152 196 Q118 150 110 30 Z"/></clipPath></defs><g clip-path="url(#cp-a)"><image class="svc__img" href="img/work/alter-hem.jpg" x="-20" y="-20" width="440" height="540" preserveAspectRatio="xMidYMid slice"/></g><path class="svc__cut" pathLength="1" d="M110 30 L290 30 Q300 90 322 132 L302 470 L182 470 L152 196 Q118 150 110 30 Z"/><path class="svc__seam" d="M110 30 L290 30 Q300 90 322 132 L302 470 L182 470 L152 196 Q118 150 110 30 Z" transform="translate(200 260) scale(.92) translate(-200 -260)"/><path class="svc__mark" pathLength="1" d="M214 120 V380 M204 132 L214 116 L224 132 M204 368 L214 384 L224 368"/><path class="svc__mark" pathLength="1" d="M300 250 l14 -6 M300 262 l14 -6"/></svg></div>
+      <div class="svc__words">
+        <h3>Alterations</h3>
+        <ul class="svc__types"><li style="--k:0">Hems</li><li style="--k:1">Waists</li><li style="--k:2">Sleeves</li><li style="--k:3">Zips</li><li style="--k:4">Linings</li><li style="--k:5">Taking in</li><li style="--k:6">Letting out</li><li style="--k:7">Repairs</li></ul>
+      </div>
+    </article>
+    <article class="svc__item svc__item--flip" data-svc>
+      <div class="svc__piece"><svg viewBox="0 0 400 500" role="img" aria-label="A bodice pattern piece holding a photo of a gown made by Sew and Stitch"><defs><clipPath id="cp-b" clipPathUnits="userSpaceOnUse"><path d="M118 42 Q168 72 204 46 L302 36 Q286 112 330 152 Q346 300 322 470 L88 470 Q68 300 94 160 Q130 120 118 42 Z"/></clipPath></defs><g clip-path="url(#cp-b)"><image class="svc__img" href="img/work/gown-studio.jpg" x="-20" y="-20" width="440" height="540" preserveAspectRatio="xMidYMid slice"/></g><path class="svc__cut" pathLength="1" d="M118 42 Q168 72 204 46 L302 36 Q286 112 330 152 Q346 300 322 470 L88 470 Q68 300 94 160 Q130 120 118 42 Z"/><path class="svc__seam" d="M118 42 Q168 72 204 46 L302 36 Q286 112 330 152 Q346 300 322 470 L88 470 Q68 300 94 160 Q130 120 118 42 Z" transform="translate(200 260) scale(.92) translate(-200 -260)"/><path class="svc__mark" pathLength="1" d="M210 140 V400 M200 152 L210 136 L220 152 M200 388 L210 404 L220 388"/><path class="svc__mark" pathLength="1" d="M150 470 L170 330 L190 470"/></svg></div>
+      <div class="svc__words">
+        <h3>Custom <em>design</em></h3>
+        <div class="svc__two">
+          <div><h4>Men</h4><ul class="svc__types"><li style="--k:0">Suits</li><li style="--k:1">Blazers</li><li style="--k:2">Shirts</li><li style="--k:3">Trousers</li><li style="--k:4">Kanduras</li></ul></div>
+          <div><h4>Women</h4><ul class="svc__types"><li style="--k:0">Wedding dresses</li><li style="--k:1">Evening gowns</li><li style="--k:2">Abayas</li><li style="--k:3">Kaftans</li><li style="--k:4">Everyday pieces</li></ul></div>
+        </div>
+      </div>
+    </article>
+    <article class="svc__item" data-svc>
+      <div class="svc__piece"><svg viewBox="0 0 400 500" role="img" aria-label="A garment bag shape holding a photo of a tailor fitting a suit at a client’s home"><defs><clipPath id="cp-c" clipPathUnits="userSpaceOnUse"><path d="M200 66 L82 122 Q70 127 70 140 L70 470 L330 470 L330 140 Q330 127 318 122 Z"/></clipPath></defs><g clip-path="url(#cp-c)"><image class="svc__img" href="img/work/at-home.jpg" x="-20" y="-20" width="440" height="540" preserveAspectRatio="xMidYMid slice"/></g><path class="svc__cut" pathLength="1" d="M200 66 L82 122 Q70 127 70 140 L70 470 L330 470 L330 140 Q330 127 318 122 Z"/><path class="svc__seam" d="M200 66 L82 122 Q70 127 70 140 L70 470 L330 470 L330 140 Q330 127 318 122 Z" transform="translate(200 260) scale(.92) translate(-200 -260)"/><path class="svc__hook" pathLength="1" d="M200 66 L200 52 Q200 40 212 38 Q226 36 226 22 Q226 6 210 6 Q196 6 194 20"/><path class="svc__mark" pathLength="1" d="M200 92 V460"/></svg></div>
+      <div class="svc__words">
+        <h3>Home <em>service</em></h3>
+        <ul class="svc__types"><li style="--k:0">Measuring at home</li><li style="--k:1">Fittings at home</li><li style="--k:2">Pickup and delivery</li></ul>
+      </div>
+    </article>
+  </section>
   <section class="craft" id="craft" aria-labelledby="craft-h">
     <div class="craft__head">
       <h2 id="craft-h">Every tailoring job, each with its <em>specialist</em></h2>
-      <p>Each kind of work goes to the tailor who does only that, from a hem to a wedding dress drawn from your sketch.</p>
     </div>
     <div class="craft__pile">
       <article class="swatch" style="--i:0">
@@ -132,46 +167,50 @@
     </div>
   </section>
 
-  <section class="story" aria-labelledby="story-h">
-    <div class="story__head">
-      <h2 id="story-h">The last <em>fitting</em>, then the day</h2>
-      <p>Every gown is fitted on the bride, then pinned and taken in until it sits the way she pictured it.</p>
-    </div>
-    <div class="story__pair">
-      <figure data-reveal><div class="story__pic"><img src="img/work/bride-fitting.jpg" alt="A bride seen from behind in a satin gown and long lace veil, at her fitting in the Sew &amp; Stitch shop" loading="lazy" width="640" height="1011"></div><figcaption>The fitting, in our shop</figcaption></figure>
-      <figure data-reveal><div class="story__pic"><img src="img/work/bride-day.jpg" alt="The same bride and groom from behind, holding hands on a lawn above a lake at dusk, her lace veil spread on the grass" loading="lazy" width="1280" height="854"></div><figcaption>The wedding</figcaption></figure>
+  <section class="story" aria-labelledby="story-h" data-story>
+    <div class="story__pin">
+      <div class="story__words">
+        <h2 id="story-h"><span class="story__a">The last <em>fitting</em>,</span> <span class="story__b">then the <em>day</em></span></h2>
+        <p class="story__cap"><span class="story__ca">The fitting, in our shop</span><span class="story__cb">The wedding</span></p>
+      </div>
+      <div class="story__frame">
+        <img class="story__one" src="img/work/bride-fitting.jpg" alt="A bride seen from behind in a satin gown and long lace veil, at her fitting in the Sew &amp; Stitch shop" loading="lazy" width="640" height="1011">
+        <img class="story__two" src="img/work/bride-day.jpg" alt="The same bride and groom from behind, holding hands on a lawn above a lake at dusk, her lace veil spread on the grass" loading="lazy" width="1280" height="854">
+        <span class="story__ring" aria-hidden="true"></span>
+      </div>
     </div>
   </section>
 
   <section class="order" id="order" aria-labelledby="order-h">
-    <div class="order__head">
-      <h2 id="order-h">How a piece is <em>made</em></h2>
-      <p>Four steps, from the first chalk line to your door.</p>
+    <div class="crafts" data-crafts>
+      <div class="crafts__side">
+        <h2 id="order-h">The craft in every <em>stitch</em></h2>
+        <ul class="crafts__list"><li class="crafts__item is-on"><button type="button" class="crafts__btn" aria-expanded="true" data-i="0"><span class="crafts__name">Cutting</span><span class="crafts__bar" aria-hidden="true"><i></i></span></button><p class="crafts__what">Measurements are marked on the cloth in chalk before a single cut, so the shape is right from the start.</p></li><li class="crafts__item"><button type="button" class="crafts__btn" aria-expanded="false" data-i="1"><span class="crafts__name">Sewing</span><span class="crafts__bar" aria-hidden="true"><i></i></span></button><p class="crafts__what">Sewn by tailors with years in every kind of garment, from a fine shirt to a beaded gown.</p></li><li class="crafts__item"><button type="button" class="crafts__btn" aria-expanded="false" data-i="2"><span class="crafts__name">Fitting</span><span class="crafts__bar" aria-hidden="true"><i></i></span></button><p class="crafts__what">The tailor pins it on you and adjusts it until it sits right.</p></li><li class="crafts__item"><button type="button" class="crafts__btn" aria-expanded="false" data-i="3"><span class="crafts__name">Finishing</span><span class="crafts__bar" aria-hidden="true"><i></i></span></button><p class="crafts__what">Pressed and checked by hand, seam by seam, before it goes back to you.</p></li></ul>
+      </div>
+      <div class="crafts__pics"><img class="crafts__pic is-on" src="img/film/chalk.jpg" alt="A tailor marking cloth with chalk" loading="lazy"><img class="crafts__pic" src="img/shirt-machine.jpg" alt="A sewing machine stitching a shirt" loading="lazy"><img class="crafts__pic" src="img/film/pinning.jpg" alt="A tailor pinning a jacket on the client" loading="lazy"><img class="crafts__pic" src="img/film/press.jpg" alt="A finished garment being pressed" loading="lazy"></div>
     </div>
-    <ol class="steps" data-steps>
-      <li class="step" data-reveal-step>
-        <div class="step__pic"><img src="img/film/chalk.jpg" alt="A tailor marking cloth with chalk" loading="lazy" width="1280" height="720"></div>
-        <div class="step__words"><h3 class="step__name">Cutting</h3><p class="step__what">Your measurements are marked on the cloth in chalk, and each piece is cut by hand.</p></div>
-      </li>
-      <li class="step" data-reveal-step>
-        <div class="step__pic"><img src="img/shirt-machine.jpg" alt="A sewing machine stitching a shirt" loading="lazy" width="1065" height="1600"></div>
-        <div class="step__words"><h3 class="step__name">Sewing</h3><p class="step__what">Each piece goes to its specialist: suits to the suit tailor, dresses and abayas to theirs.</p></div>
-      </li>
-      <li class="step" data-reveal-step>
-        <div class="step__pic"><img src="img/film/pinning.jpg" alt="A tailor pinning a jacket on the client" loading="lazy" width="1280" height="720"></div>
-        <div class="step__words"><h3 class="step__name">Fitting</h3><p class="step__what">You try it on at the branch or at home, and the tailor pins what needs to change.</p></div>
-      </li>
-      <li class="step" data-reveal-step>
-        <div class="step__pic"><img src="img/film/press.jpg" alt="A finished garment being pressed" loading="lazy" width="1280" height="720"></div>
-        <div class="step__words"><h3 class="step__name">Ready</h3><p class="step__what">Pressed and checked by hand. We message you on WhatsApp, and a driver can bring it home.</p></div>
-      </li>
-    </ol>
   </section>
 
+  <section class="tlr" id="tailors" aria-labelledby="tlr-h">
+    <div class="tlr__head">
+      <h2 id="tlr-h">Our tailors&rsquo; <em>experience</em></h2>
+    </div>
+    <div class="tlr__grid">
+      <figure class="tlr__lens" data-lens>
+        <img src="img/film/handsew.jpg" alt="A Sew &amp; Stitch tailor sewing by hand, a tape measure round the neck" loading="lazy" width="1050" height="591">
+        <span class="tlr__loupe" aria-hidden="true"></span>
+      </figure>
+      <ol class="tlr__proof" data-seam>
+        <li><b>Ten years, at the very least</b><span>Every tailor on our team has a minimum of ten years of experience.</span></li>
+        <li><b>Skilled in every department</b><span>Each of our tailors has worked across every department, from suits and kanduras to wedding dresses, abayas and alterations.</span></li>
+        <li><b>Fitted until it sits right</b><span>You try it on, the tailor pins what needs to change, and it comes back until it fits.</span></li>
+        <li><b>4.8 on Google</b><span>At Souk Al Manzil, with 150 reviews across our three branches.</span></li>
+      </ol>
+    </div>
+  </section>
   <section class="app" id="app" aria-labelledby="app-h">
     <div class="app__words">
-      <h2 id="app-h">A tailor in your <em>pocket</em></h2>
-      <p class="app__lead">Every order, size and pickup in one account, in English or Arabic.</p>
+      <h2 id="app-h">The Sew&nbsp;&amp;&nbsp;Stitch <em>app</em></h2>
       <ul class="app__list">
         <li><b>Every order, live</b><span>From received to ready, with a WhatsApp at each step.</span></li>
         <li><b>The family&rsquo;s sizes</b><span>Measured once, saved for the next piece.</span></li>
@@ -198,7 +237,6 @@
     <div class="words__head">
       <div>
         <h2 id="words-h">What clients <em>say</em></h2>
-        <p class="words__note">150 reviews on Google across our three branches.</p>
       </div>
       <ul class="words__scores">
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sew%20%26%20Stitch%20Downtown%20-%20Souk%20Al%20Manzil&amp;query_place_id=ChIJuVbvAnppXz4RJq3TCzBC4OY" target="_blank" rel="noopener"><span class="words__n">4.8</span><span class="words__b">Souk Al Manzil<small>47 reviews</small></span></a></li>
@@ -213,10 +251,28 @@
     </ul>
   </section>
 
+  <section class="b2b" id="brands" aria-labelledby="b2b-h">
+    <div class="b2b__art" data-label aria-hidden="true">
+      <div class="b2b__cloth"></div>
+      <div class="b2b__label">
+        <i class="b2b__st"></i><i class="b2b__st b2b__st--r"></i>
+        <svg class="b2b__mark" viewBox="0 0 5180 1000"><use href="#wm"/></svg>
+        <span class="b2b__sub">In-store tailoring</span>
+      </div>
+    </div>
+    <div class="b2b__words">
+      <h2 id="b2b-h">For stores and <em>brands</em></h2>
+      <ol class="b2b__list">
+        <li><b>Our tailors, in your store</b><span>They work on your floor and look after your customers&rsquo; alterations.</span></li>
+        <li><b>Booked by the day</b><span>One tailor or more, on the days you need them.</span></li>
+        <li><b>Bloomingdale&rsquo;s tailoring partner</b><span>Already trusted by one of Dubai&rsquo;s leading stores.</span></li>
+      </ol>
+      <a class="btn btn--dark" href="https://wa.me/971551861397?text=Hi%20Sew%20%26%20Stitch%2C%20I%27d%20like%20to%20talk%20about%20an%20in-store%20tailor%20for%20our%20brand." target="_blank" rel="noopener" data-magnet><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Talk to us about your store</span><span class="sr"> (opens WhatsApp)</span></a>
+    </div>
+  </section>
   <section class="branches" id="branches" aria-labelledby="branches-h">
     <div class="branches__head">
       <h2 id="branches-h">Come in for a <em>fitting</em></h2>
-      <p>Every branch measures, fits and takes in work. Message the one nearest you, or ask us to come to you.</p>
     </div>
     <div class="rail" data-rail>
       <div class="tag-hang" style="--r:-2.2deg">
@@ -262,13 +318,13 @@
   </section>
 
   <section class="sign" aria-label="Sew &amp; Stitch">
-    <p class="sign__line">Made for you, fitted <em>on</em> you.</p>
+    <p class="sign__line">Your tailor, your <em>way</em>.</p>
     <div class="sign__mark" data-sign><svg class="sign__stitch" viewBox="0 0 5180 1000" aria-hidden="true"><path d="M270 754Q209 754 154.0 735.0Q99 716 64.5 681.0Q30 646 30 597Q30 567 50.0 549.0Q70 531 99 531Q136 531 158.0 554.0Q180 577 180 608Q180 608 172.5 610.5Q165 613 156.5 620.0Q148 627 145 643Q144 647 144.0 651.0Q144 655 144 659Q144 688 162.5 706.0Q181 724 209.0 732.5Q237 741 264 741Q285 741 312.5 735.0Q340 729 360.5 712.5Q381 696 381 666Q381 634 358.0 610.0Q335 586 298.0 566.0Q261 546 219.0 525.5Q177 505 139.0 481.5Q101 458 75.0 428.0Q49 398 44 357Q37 294 65.5 254.0Q94 214 145.5 195.0Q197 176 259 176Q310 176 355.0 193.0Q400 210 428.0 242.0Q456 274 456 319Q456 345 439.0 360.5Q422 376 396 376Q364 376 344.5 355.5Q325 335 325 309Q325 309 333.5 306.0Q342 303 350.5 291.5Q359 280 359 255Q359 225 332.0 207.5Q305 190 261 190Q221 190 191.5 207.0Q162 224 162 265Q162 299 185.5 324.0Q209 349 246.0 369.0Q283 389 325.0 408.0Q367 427 405.5 448.0Q444 469 470.0 496.0Q496 523 499 560Q507 622 476.5 665.5Q446 709 391.0 731.5Q336 754 270 754Z M778 754Q717 754 666.5 725.0Q616 696 586.0 647.0Q556 598 556 539Q556 480 586.0 431.5Q616 383 666.5 354.0Q717 325 778 325Q858 325 909.0 368.0Q960 411 960 490H700Q704 585 741.5 636.5Q779 688 836 688Q878 688 911.5 658.0Q945 628 961 581L972 583Q956 656 907.0 705.0Q858 754 778 754ZM700 480H826Q826 419 813.5 377.5Q801 336 772 336Q743 336 722.0 377.5Q701 419 700 480Z M1223 754 1012 336H1164L1285 588L1357 431L1309 336H1461L1582 588L1697 336H1708L1520 754L1363 443Z M2500 756Q2455 756 2413.5 735.0Q2372 714 2337 685Q2301 725 2255.0 739.0Q2209 753 2164 753Q2101 753 2051.5 723.0Q2002 693 1985 645Q1971 606 1978.0 566.5Q1985 527 2008.5 493.5Q2032 460 2069.0 439.5Q2106 419 2152 419Q2124 349 2131.0 291.0Q2138 233 2173.5 198.0Q2209 163 2268 163Q2320 163 2346.0 185.5Q2372 208 2374.0 242.5Q2376 277 2354.5 314.5Q2333 352 2289 383Q2304 414 2326.0 445.0Q2348 476 2376 507Q2382 457 2404.0 413.0Q2426 369 2458.5 342.0Q2491 315 2529 315Q2570 315 2598.5 343.5Q2627 372 2627 413Q2627 453 2598.5 482.0Q2570 511 2529 511Q2493 511 2466.0 487.5Q2439 464 2433 430Q2448 443 2466 443Q2485 443 2500.5 428.5Q2516 414 2516 390Q2516 371 2509.0 357.5Q2502 344 2487 344Q2471 344 2448.5 366.0Q2426 388 2408.0 427.0Q2390 466 2385 517Q2422 555 2462.0 584.0Q2502 613 2537.0 629.5Q2572 646 2593 648Q2615 650 2626.0 643.5Q2637 637 2641.5 630.0Q2646 623 2646 623L2655 625L2654 629Q2654 629 2645.5 648.5Q2637 668 2619.0 693.0Q2601 718 2571.5 737.0Q2542 756 2500 756ZM2285 373Q2317 352 2335.5 324.5Q2354 297 2358.0 271.0Q2362 245 2351.0 226.5Q2340 208 2313 204Q2283 199 2270.0 219.5Q2257 240 2257 268Q2257 291 2265.0 319.0Q2273 347 2285 373ZM2330 679Q2278 629 2232.0 563.0Q2186 497 2156 428Q2119 459 2119.0 508.5Q2119 558 2142 606Q2162 645 2195.5 669.5Q2229 694 2265.0 697.5Q2301 701 2330 679Z M3178 754Q3117 754 3062.0 735.0Q3007 716 2972.5 681.0Q2938 646 2938 597Q2938 567 2958.0 549.0Q2978 531 3007 531Q3044 531 3066.0 554.0Q3088 577 3088 608Q3088 608 3080.5 610.5Q3073 613 3064.5 620.0Q3056 627 3053 643Q3052 647 3052.0 651.0Q3052 655 3052 659Q3052 688 3070.5 706.0Q3089 724 3117.0 732.5Q3145 741 3172 741Q3193 741 3220.5 735.0Q3248 729 3268.5 712.5Q3289 696 3289 666Q3289 634 3266.0 610.0Q3243 586 3206.0 566.0Q3169 546 3127.0 525.5Q3085 505 3047.0 481.5Q3009 458 2983.0 428.0Q2957 398 2952 357Q2945 294 2973.5 254.0Q3002 214 3053.5 195.0Q3105 176 3167 176Q3218 176 3263.0 193.0Q3308 210 3336.0 242.0Q3364 274 3364 319Q3364 345 3347.0 360.5Q3330 376 3304 376Q3272 376 3252.5 355.5Q3233 335 3233 309Q3233 309 3241.5 306.0Q3250 303 3258.5 291.5Q3267 280 3267 255Q3267 225 3240.0 207.5Q3213 190 3169 190Q3129 190 3099.5 207.0Q3070 224 3070 265Q3070 299 3093.5 324.0Q3117 349 3154.0 369.0Q3191 389 3233.0 408.0Q3275 427 3313.5 448.0Q3352 469 3378.0 496.0Q3404 523 3407 560Q3415 622 3384.5 665.5Q3354 709 3299.0 731.5Q3244 754 3178 754Z M3666 346H3628V659Q3628 672 3631.0 682.5Q3634 693 3644 693Q3649 693 3653.0 687.0Q3657 681 3658 659L3666 660Q3666 699 3638.5 726.5Q3611 754 3572 754Q3534 754 3508.0 727.5Q3482 701 3482 664V346H3439V336H3490Q3550 334 3584.0 295.0Q3618 256 3618 194H3628V336H3666Z M3819 281Q3787 281 3764.0 258.0Q3741 235 3741 202Q3741 170 3764.0 147.0Q3787 124 3819 124Q3852 124 3875.0 147.0Q3898 170 3898 202Q3898 235 3875.0 258.0Q3852 281 3819 281ZM3746 744V336L3892 337V744Z M4175 346H4137V659Q4137 672 4140.0 682.5Q4143 693 4153 693Q4158 693 4162.0 687.0Q4166 681 4167 659L4175 660Q4175 699 4147.5 726.5Q4120 754 4081 754Q4043 754 4017.0 727.5Q3991 701 3991 664V346H3948V336H3999Q4059 334 4093.0 295.0Q4127 256 4127 194H4137V336H4175Z M4447 754Q4386 754 4335.5 725.0Q4285 696 4255.0 647.0Q4225 598 4225 539Q4225 481 4254.0 433.0Q4283 385 4332.5 355.5Q4382 326 4441 325Q4488 325 4526.5 339.5Q4565 354 4587.5 378.5Q4610 403 4610 434Q4610 460 4594.5 482.0Q4579 504 4544 504Q4517 504 4498.0 487.0Q4479 470 4479 454Q4479 454 4487.0 450.0Q4495 446 4503.0 434.0Q4511 422 4511 399Q4511 370 4494.0 353.0Q4477 336 4448 336Q4406 336 4387.5 376.5Q4369 417 4369 480Q4369 583 4407.5 635.5Q4446 688 4505 688Q4547 688 4580.5 658.0Q4614 628 4630 581L4641 583Q4625 656 4576.0 705.0Q4527 754 4447 754Z M4716 744V124H4862V412Q4877 392 4900.0 371.0Q4923 350 4952.5 335.0Q4982 320 5015 320Q5067 320 5098.5 347.0Q5130 374 5130 408V744H4984V405Q4984 364 4961.0 358.0Q4938 352 4910 376Q4904 381 4887.5 398.5Q4871 416 4862 429V744Z"/></svg><svg class="sign__fill" viewBox="0 0 5180 1000" role="img" aria-label="Sew &amp; Stitch"><use href="#wm"/></svg></div>
   </section>
 </main>
 
 <a class="wa-bar" href="#branches"><svg aria-hidden="true"><use href="#i-wa"/></svg>Choose your branch on WhatsApp</a>
 <div class="thread" aria-hidden="true"><svg><defs><mask id="threadmask" maskUnits="userSpaceOnUse"><path class="thread__mask"/></mask></defs><path class="thread__sew" mask="url(#threadmask)"/><g class="thread__needle"><path d="M-1.6 -26 L1.6 -26 L1 10 Q0 14 -1 10 Z"/></g></svg></div>
-<script src="site.js?v=1222d" defer></script>
+<script src="site.js?v=1223k" defer></script>
 </body>
 </html>

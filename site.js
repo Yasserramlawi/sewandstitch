@@ -1,4 +1,4 @@
-/* Sew & Stitch: the opening stitch, the film, the lit statement, the craft swatches, the steps, the tilt,
+/* Sew & Stitch: the opening stitch, the film, the lit statement, the jobs gallery, the steps, the tilt,
    the sign, the thread and the cursor. Everything checks reduced motion and touch, and the page reads whole without it. */
 (function () {
   var root = document.documentElement;
@@ -282,25 +282,46 @@
     if (fine) cover.addEventListener('pointermove', function (e) { cover.style.setProperty('--gx', (((e.clientX / innerWidth) - .5) * 24).toFixed(1) + 'px'); });
   }
 
-  /* v3: the craft list, one skill at a time; it moves on by itself until someone chooses */
-  var crafts = $('[data-crafts]');
-  if (crafts) {
-    var cItems = $$('.crafts__item', crafts), cPics = $$('.crafts__pic', crafts), ci = 0, craftsOn = false;
-    var showCraft = function (n) {
-      if (n === ci) return;
-      cPics.forEach(function (p) { p.classList.remove('is-out'); });
-      cPics[ci].classList.add('is-out'); cPics[ci].classList.remove('is-on');
-      cItems[ci].classList.remove('is-on'); $('button', cItems[ci]).setAttribute('aria-expanded', 'false');
-      ci = n;
-      var np = cPics[ci]; np.style.transition = 'none'; np.classList.remove('is-out'); void np.offsetWidth; np.style.transition = '';
-      np.classList.add('is-on'); cItems[ci].classList.add('is-on'); $('button', cItems[ci]).setAttribute('aria-expanded', 'true');
-    };
-    cItems.forEach(function (it, n) {
-      $('button', it).addEventListener('click', function () { crafts.classList.add('is-held'); showCraft(n); });
-      $('.crafts__bar i', it).addEventListener('animationend', function () { if (!crafts.classList.contains('is-held')) showCraft((ci + 1) % cItems.length); });
-    });
-    if (reduce) crafts.classList.add('is-held');
-    else if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { crafts.style.setProperty('--dur', e[0].isIntersecting ? '5.5s' : '99999s'); }, { threshold: .3 }).observe(crafts);
+  /* the jobs: the gallery slides sideways while the page scrolls down, easing after the scroll */
+  var jobsEl = $('[data-jobs]'), rTrack = jobsEl && $('.jobs__track', jobsEl), rJobs = jobsEl ? $$('.job__pic img', jobsEl) : [], rDist = 0, railX = null, rTo = 0, rLoop = 0;
+  var railWide = function () { return innerWidth > 900 && !reduce; };
+  var railSize = function () {
+    if (!jobsEl) return;
+    if (!railWide()) { jobsEl.style.height = ''; rTrack.style.transform = ''; jobsEl.classList.toggle('is-flat', innerWidth > 900); return; }
+    jobsEl.classList.remove('is-flat');
+    rDist = Math.max(0, rTrack.scrollWidth - innerWidth);
+    jobsEl.style.height = (rDist + innerHeight) + 'px';
+  };
+  var railParallax = function () {
+    var vw = innerWidth;
+    rJobs.forEach(function (im) { var r = im.parentNode.getBoundingClientRect(); if (r.right < -50 || r.left > vw + 50) return; im.style.setProperty('--px', (((r.left + r.width / 2) / vw - .5) * -5).toFixed(2) + '%'); });
+  };
+  var railStep = function () {
+    rLoop = 0;
+    if (railX === null) railX = rTo;
+    railX += (rTo - railX) * .1;
+    if (Math.abs(rTo - railX) < .2) railX = rTo; else rLoop = requestAnimationFrame(railStep);
+    rTrack.style.transform = 'translate3d(' + railX.toFixed(2) + 'px,0,0)';
+    railParallax();
+  };
+  var moveRail = function () {
+    if (!jobsEl) return;
+    if (railWide()) {
+      var r = jobsEl.getBoundingClientRect(), p = rDist ? clamp(-r.top / rDist, 0, 1) : 0;
+      rTo = -p * rDist; jobsEl.style.setProperty('--rp', p.toFixed(3));
+      if (!rLoop) rLoop = requestAnimationFrame(railStep);
+    } else {
+      var m = rTrack.scrollWidth - rTrack.clientWidth;
+      jobsEl.style.setProperty('--rp', m > 0 ? (rTrack.scrollLeft / m).toFixed(3) : 0);
+      railParallax();
+    }
+  };
+  if (jobsEl) {
+    railSize();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { railSize(); moveRail(); }).observe(rTrack);
+    addEventListener('resize', function () { railSize(); moveRail(); });
+    addEventListener('load', function () { railSize(); moveRail(); });
+    rTrack.addEventListener('scroll', moveRail, { passive: true });
   }
 
   /* v3: scroll-read values for the cover and the bride */
@@ -316,7 +337,7 @@
   };
 
   var raf = 0;
-  var tick = function () { raf = 0; onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); moveAll(); moveSvc(); moveV3(); };
+  var tick = function () { raf = 0; onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); moveAll(); moveSvc(); moveV3(); moveRail(); };
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   tick();
 })();

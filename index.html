@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&family=Jost:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1224d">
+<link rel="stylesheet" href="site.css?v=1225c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://sewandstitch.ae/#org", "name": "Sew & Stitch", "url": "https://sewandstitch.ae/", "logo": "https://sewandstitch.ae/favicon.svg", "sameAs": ["https://www.instagram.com/sewandstitch.ae/"]}, {"@type": "LocalBusiness", "name": "Sew & Stitch Dubai Creek Harbour", "parentOrganization": {"@id": "https://sewandstitch.ae/#org"}, "image": "https://sewandstitch.ae/share.jpg", "telephone": "+97144476671", "url": "https://sewandstitch.ae/", "hasMap": "https://www.google.com/maps/search/?api=1&query=Sew%20%26%20Stitch%20-%20Dubai%20Creek%20Harbour&query_place_id=ChIJQY3YN0pnXz4R5uK6Lw9EQ3c", "address": {"@type": "PostalAddress", "streetAddress": "South Podium, Dubai Creek Residences", "addressLocality": "Dubai", "addressRegion": "Dubai Creek Harbour", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "$$"}, {"@type": "LocalBusiness", "name": "Sew & Stitch Greens Souk", "parentOrganization": {"@id": "https://sewandstitch.ae/#org"}, "image": "https://sewandstitch.ae/share.jpg", "telephone": "+97145722884", "url": "https://sewandstitch.ae/", "hasMap": "https://www.google.com/maps/search/?api=1&query=Sew%20%26%20Stitch%20-%20Greens%20Souk&query_place_id=ChIJ3zizEQBrXz4R7Nr9IAYIC08", "address": {"@type": "PostalAddress", "streetAddress": "Greens Centre", "addressLocality": "Dubai", "addressRegion": "The Greens", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "$$"}, {"@type": "LocalBusiness", "name": "Sew & Stitch Souk Al Manzil", "parentOrganization": {"@id": "https://sewandstitch.ae/#org"}, "image": "https://sewandstitch.ae/share.jpg", "telephone": "+97145527528", "url": "https://sewandstitch.ae/", "hasMap": "https://www.google.com/maps/search/?api=1&query=Sew%20%26%20Stitch%20Downtown%20-%20Souk%20Al%20Manzil&query_place_id=ChIJuVbvAnppXz4RJq3TCzBC4OY", "address": {"@type": "PostalAddress", "streetAddress": "Souk Al Manzil, Emaar Boulevard", "addressLocality": "Dubai", "addressRegion": "Downtown Dubai", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "$$"}]}</script>
 
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.ssReady)document.documentElement.classList.remove('js','intro-on')},4000);try{if(sessionStorage.getItem('ss-intro')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}</script>
@@ -84,67 +84,55 @@
     </ul>
   </section>
 
-  <section class="svc" id="services" aria-labelledby="svc-h">
-    <div class="svc__head">
+  <section class="ways" id="services" aria-labelledby="svc-h" data-ways>
+    <div class="ways__head">
       <h2 id="svc-h">Three ways we <em>work</em></h2>
     </div>
-    <article class="svc__item" data-svc>
-      <div class="svc__piece"><svg viewBox="0 0 400 500" role="img" aria-label="A trouser pattern piece holding a photo of a tailor pinning a hem"><defs><clipPath id="cp-a" clipPathUnits="userSpaceOnUse"><path d="M110 30 L290 30 Q300 90 322 132 L302 470 L182 470 L152 196 Q118 150 110 30 Z"/></clipPath></defs><g clip-path="url(#cp-a)"><image class="svc__img" href="img/work/alter-hem.jpg" x="-20" y="-20" width="440" height="540" preserveAspectRatio="xMidYMid slice"/></g><path class="svc__cut" pathLength="1" d="M110 30 L290 30 Q300 90 322 132 L302 470 L182 470 L152 196 Q118 150 110 30 Z"/><path class="svc__seam" d="M110 30 L290 30 Q300 90 322 132 L302 470 L182 470 L152 196 Q118 150 110 30 Z" transform="translate(200 260) scale(.92) translate(-200 -260)"/><path class="svc__mark" pathLength="1" d="M214 120 V380 M204 132 L214 116 L224 132 M204 368 L214 384 L224 368"/><path class="svc__mark" pathLength="1" d="M300 250 l14 -6 M300 262 l14 -6"/></svg></div>
-      <div class="svc__words">
+    <div class="ways__row">
+      <span class="ways__seam" aria-hidden="true"><i></i></span>
+      <article class="way" style="--w:0">
+        <svg class="way__icon" viewBox="0 0 120 120" aria-hidden="true"><circle class="way__ln" pathLength="1" cx="34" cy="92" r="12"/><circle class="way__ln" pathLength="1" cx="58" cy="100" r="12"/><path class="way__ln" pathLength="1" d="M42 83 L64 64 L104 30"/><path class="way__ln" pathLength="1" d="M60 88 L64 64 L69 18"/><path class="way__dash" d="M6 114 H114"/></svg>
         <h3>Alterations</h3>
-        <ul class="svc__types"><li style="--k:0">Hems</li><li style="--k:1">Waists</li><li style="--k:2">Sleeves</li><li style="--k:3">Zips</li><li style="--k:4">Linings</li><li style="--k:5">Taking in</li><li style="--k:6">Letting out</li><li style="--k:7">Repairs</li></ul>
-      </div>
-    </article>
-    <article class="svc__item svc__item--flip" data-svc>
-      <div class="svc__piece"><svg viewBox="0 0 400 500" role="img" aria-label="A bodice pattern piece holding a photo of a gown made by Sew and Stitch"><defs><clipPath id="cp-b" clipPathUnits="userSpaceOnUse"><path d="M118 42 Q168 72 204 46 L302 36 Q286 112 330 152 Q346 300 322 470 L88 470 Q68 300 94 160 Q130 120 118 42 Z"/></clipPath></defs><g clip-path="url(#cp-b)"><image class="svc__img" href="img/work/gown-studio.jpg" x="-20" y="-20" width="440" height="540" preserveAspectRatio="xMidYMid slice"/></g><path class="svc__cut" pathLength="1" d="M118 42 Q168 72 204 46 L302 36 Q286 112 330 152 Q346 300 322 470 L88 470 Q68 300 94 160 Q130 120 118 42 Z"/><path class="svc__seam" d="M118 42 Q168 72 204 46 L302 36 Q286 112 330 152 Q346 300 322 470 L88 470 Q68 300 94 160 Q130 120 118 42 Z" transform="translate(200 260) scale(.92) translate(-200 -260)"/><path class="svc__mark" pathLength="1" d="M210 140 V400 M200 152 L210 136 L220 152 M200 388 L210 404 L220 388"/><path class="svc__mark" pathLength="1" d="M150 470 L170 330 L190 470"/></svg></div>
-      <div class="svc__words">
+        <ul class="way__tags"><li style="--k:0">Hems</li><li style="--k:1">Waists</li><li style="--k:2">Sleeves</li><li style="--k:3">Zips</li><li style="--k:4">Linings</li><li style="--k:5">Repairs</li></ul>
+      </article>
+      <article class="way" style="--w:1">
+        <svg class="way__icon" viewBox="0 0 120 120" aria-hidden="true"><path class="way__ln" pathLength="1" d="M50 10 H70 V20"/><path class="way__ln" pathLength="1" d="M42 22 Q60 31 78 22 Q92 42 84 60 Q80 72 86 88 H34 Q40 72 36 60 Q28 42 42 22 Z"/><path class="way__ln" pathLength="1" d="M60 88 V108 M44 110 H76"/><path class="way__dash" d="M60 28 V84"/></svg>
         <h3>Custom <em>design</em></h3>
-        <div class="svc__two">
-          <div><h4>Men</h4><ul class="svc__types"><li style="--k:0">Suits</li><li style="--k:1">Blazers</li><li style="--k:2">Shirts</li><li style="--k:3">Trousers</li><li style="--k:4">Kanduras</li></ul></div>
-          <div><h4>Women</h4><ul class="svc__types"><li style="--k:0">Wedding dresses</li><li style="--k:1">Evening gowns</li><li style="--k:2">Abayas</li><li style="--k:3">Kaftans</li><li style="--k:4">Everyday pieces</li></ul></div>
-        </div>
-      </div>
-    </article>
-    <article class="svc__item" data-svc>
-      <div class="svc__piece"><svg viewBox="0 0 400 500" role="img" aria-label="A garment bag shape holding a photo of a tailor fitting a suit at a client’s home"><defs><clipPath id="cp-c" clipPathUnits="userSpaceOnUse"><path d="M200 66 L82 122 Q70 127 70 140 L70 470 L330 470 L330 140 Q330 127 318 122 Z"/></clipPath></defs><g clip-path="url(#cp-c)"><image class="svc__img" href="img/work/at-home.jpg" x="-20" y="-20" width="440" height="540" preserveAspectRatio="xMidYMid slice"/></g><path class="svc__cut" pathLength="1" d="M200 66 L82 122 Q70 127 70 140 L70 470 L330 470 L330 140 Q330 127 318 122 Z"/><path class="svc__seam" d="M200 66 L82 122 Q70 127 70 140 L70 470 L330 470 L330 140 Q330 127 318 122 Z" transform="translate(200 260) scale(.92) translate(-200 -260)"/><path class="svc__hook" pathLength="1" d="M200 66 L200 52 Q200 40 212 38 Q226 36 226 22 Q226 6 210 6 Q196 6 194 20"/><path class="svc__mark" pathLength="1" d="M200 92 V460"/></svg></div>
-      <div class="svc__words">
+        <p class="way__for">Men</p><ul class="way__tags"><li style="--k:0">Suits</li><li style="--k:1">Blazers</li><li style="--k:2">Shirts</li><li style="--k:3">Trousers</li><li style="--k:4">Kanduras</li></ul>
+        <p class="way__for">Women</p><ul class="way__tags"><li style="--k:0">Wedding dresses</li><li style="--k:1">Evening gowns</li><li style="--k:2">Abayas</li><li style="--k:3">Kaftans</li></ul>
+      </article>
+      <article class="way" style="--w:2">
+        <svg class="way__icon" viewBox="0 0 120 120" aria-hidden="true"><path class="way__ln" pathLength="1" d="M14 58 L56 22 L98 58"/><path class="way__ln" pathLength="1" d="M24 50 V104 H88 V50"/><path class="way__ln" pathLength="1" d="M48 104 V80 H64 V104"/><path class="way__dash" d="M64 104 Q92 116 116 98"/></svg>
         <h3>Home <em>service</em></h3>
-        <ul class="svc__types"><li style="--k:0">Measuring at home</li><li style="--k:1">Fittings at home</li><li style="--k:2">Pickup and delivery</li></ul>
-      </div>
-    </article>
+        <ul class="way__tags"><li style="--k:0">Measuring at home</li><li style="--k:1">Fittings at home</li><li style="--k:2">Pickup and delivery</li></ul>
+      </article>
+    </div>
   </section>
-  <section class="craft jobs" id="craft" aria-labelledby="craft-h" data-jobs>
-    <div class="jobs__pin">
-      <div class="jobs__head">
-        <h2 id="craft-h">Every tailoring job, each with its <em>specialist</em></h2>
-        <span class="jobs__thread" aria-hidden="true"><i></i></span>
-      </div>
-      <div class="jobs__track">
-        <article class="job" style="--i:0">
-          <div class="job__pic"><img src="img/suit-machine.jpg" alt="A sewing machine running along the seam of a dark suit jacket" loading="lazy" width="840" height="1262" style="object-position:50% 30%"></div>
-          <h3 class="job__name">Suits</h3>
-          <p class="job__what">Suits, blazers, shirts, trousers and kanduras, cut to your measurements and fitted until they sit right.</p>
-        </article>
-        <article class="job" style="--i:1">
-          <div class="job__pic"><img src="img/work/gown-studio.jpg" alt="A blush strapless gown with a beaded bodice and ruffled organza skirt, made by Sew &amp; Stitch, on a dress form by a window" loading="lazy" width="900" height="1203" style="object-position:50% 40%"></div>
-          <h3 class="job__name">Wedding <em>&amp;</em> evening</h3>
-          <p class="job__what">Wedding dresses and evening gowns made from a sketch or a photo, and fitted to you.</p>
-        </article>
-        <article class="job" style="--i:2">
-          <div class="job__pic"><img src="img/work/kaftan-studio.jpg" alt="A champagne kaftan with fine embroidery, made by Sew &amp; Stitch, on a dress form by a window" loading="lazy" width="900" height="1203" style="object-position:50% 40%"></div>
-          <h3 class="job__name">Abayas <em>&amp;</em> kaftans</h3>
-          <p class="job__what">Abayas, kaftans and everyday pieces, in the cloth and the cut you choose.</p>
-        </article>
-        <article class="job" style="--i:3">
-          <div class="job__pic"><img src="img/work/alter-hem.jpg" alt="A tailor pinning the hem of dark wool trousers, a pin cushion on her wrist" loading="lazy" width="900" height="1203" style="object-position:50% 50%"></div>
-          <h3 class="job__name">Alterations</h3>
-          <p class="job__what">Hems, waists, sleeves, zips and linings, on everyday clothes and the pieces you keep for occasions.</p>
-        </article>
-        <article class="job" style="--i:4">
-          <div class="job__pic"><img src="img/work/at-home.jpg" alt="A tailor kneeling to check the trouser hem of a new navy suit in a client&rsquo;s home" loading="lazy" width="900" height="981" style="object-position:50% 50%"></div>
-          <h3 class="job__name">At your door</h3>
-          <p class="job__what">We measure and fit at home, and a driver collects the garment and brings it back finished.</p>
-        </article>
+  <section class="jobs" id="craft" aria-labelledby="craft-h" data-stage>
+    <div class="stage__pin">
+      <div class="stage__glow" aria-hidden="true"><i style="background-image:url(img/glow/g0.jpg)"></i><i style="background-image:url(img/glow/g1.jpg)"></i><i style="background-image:url(img/glow/g2.jpg)"></i><i style="background-image:url(img/glow/g3.jpg)"></i><i style="background-image:url(img/glow/g4.jpg)"></i></div>
+      <div class="stage__ghost" aria-hidden="true"><span style="--g:0">Wedding</span><span style="--g:1">Suits</span><span style="--g:2">Abayas</span><span style="--g:3">Alterations</span><span style="--g:4">At home</span></div>
+      <div class="stage__grid">
+        <div class="stage__side">
+          <h2 id="craft-h">Every tailoring job, each with its <em>specialist</em></h2>
+          <div class="stage__list">
+            <span class="stage__thread" aria-hidden="true"><i></i></span>
+            <ol class="stage__items">
+            <li class="stage__item"><button type="button" class="stage__name" data-go="0">Wedding <em>&amp;</em> evening</button><div class="stage__what"><p><span>Wedding dresses and evening gowns made from a sketch or a photo, and fitted to you.</span></p></div></li>
+            <li class="stage__item"><button type="button" class="stage__name" data-go="1">Suits</button><div class="stage__what"><p><span>Suits, blazers, shirts, trousers and kanduras, cut to your measurements and fitted until they sit right.</span></p></div></li>
+            <li class="stage__item"><button type="button" class="stage__name" data-go="2">Abayas <em>&amp;</em> kaftans</button><div class="stage__what"><p><span>Abayas, kaftans and everyday pieces, in the cloth and the cut you choose.</span></p></div></li>
+            <li class="stage__item"><button type="button" class="stage__name" data-go="3">Alterations</button><div class="stage__what"><p><span>Hems, waists, sleeves, zips and linings, on everyday clothes and the pieces you keep for occasions.</span></p></div></li>
+            <li class="stage__item"><button type="button" class="stage__name" data-go="4">At your door</button><div class="stage__what"><p><span>We measure and fit at home, and a driver collects the garment and brings it back finished.</span></p></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="stage__frame">
+        <figure class="stage__img" style="--g:0"><img src="img/work/gown-studio.jpg" alt="A blush strapless gown with a beaded bodice and ruffled organza skirt, made by Sew &amp; Stitch, on a dress form by a window" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="stage__img" style="--g:1"><img src="img/suit-machine.jpg" alt="A sewing machine running along the seam of a dark suit jacket" loading="lazy" style="object-position:50% 30%"></figure>
+        <figure class="stage__img" style="--g:2"><img src="img/work/kaftan-studio.jpg" alt="A champagne kaftan with fine embroidery, made by Sew &amp; Stitch, on a dress form by a window" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="stage__img" style="--g:3"><img src="img/work/alter-hem.jpg" alt="A tailor pinning the hem of dark wool trousers, a pin cushion on her wrist" loading="lazy" style="object-position:50% 50%"></figure>
+        <figure class="stage__img" style="--g:4"><img src="img/work/at-home.jpg" alt="A tailor kneeling to check the trouser hem of a new navy suit in a client&rsquo;s home" loading="lazy" style="object-position:50% 45%"></figure>
+        </div>
       </div>
     </div>
   </section>
@@ -174,7 +162,7 @@
           <p class="tlr2__unit">years of tailoring, at the very least, for every tailor on our team</p>
         </div>
         <div class="tlr2__rule" aria-hidden="true"><i></i><span>0</span><span>5</span><span>10</span></div>
-        <p class="tlr2__dh">Each one has worked in every department</p>
+        <p class="tlr2__dh">A dedicated specialist for every department</p>
         <ul class="tlr2__dept"><li style="--d:0">Suits</li><li style="--d:1">Kanduras</li><li style="--d:2">Wedding dresses</li><li style="--d:3">Evening gowns</li><li style="--d:4">Abayas &amp; kaftans</li><li style="--d:5">Alterations</li></ul>
         <p class="tlr2__g"><b>4.8</b> on Google at Souk Al Manzil, with 150 reviews across our three branches</p>
       </div>
@@ -297,6 +285,6 @@
 
 <a class="wa-bar" href="#branches"><svg aria-hidden="true"><use href="#i-wa"/></svg>Choose your branch on WhatsApp</a>
 <div class="thread" aria-hidden="true"><svg><defs><mask id="threadmask" maskUnits="userSpaceOnUse"><path class="thread__mask"/></mask></defs><path class="thread__sew" mask="url(#threadmask)"/><g class="thread__needle"><path d="M-1.6 -26 L1.6 -26 L1 10 Q0 14 -1 10 Z"/></g></svg></div>
-<script src="site.js?v=1224d" defer></script>
+<script src="site.js?v=1225c" defer></script>
 </body>
 </html>

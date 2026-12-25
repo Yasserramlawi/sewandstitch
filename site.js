@@ -9,6 +9,47 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
+  /* smooth scrolling: on a computer the wheel glides to where it is heading instead of jumping in steps.
+     The page still scrolls natively underneath, so sticky sections, keys and the scrollbar all work as normal */
+  var gT = 0, gC = 0, gOn = false;
+  var gLoop = function () {
+    if (!gOn) return;
+    gC += (gT - gC) * .1;
+    if (Math.abs(gT - gC) < .4) { gC = gT; gOn = false; }
+    scrollTo(0, gC);
+    if (gOn) requestAnimationFrame(gLoop);
+  };
+  var glide = function (y) {
+    if (reduce || !fine) { scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    if (!gOn) gC = scrollY;
+    gT = clamp(y, 0, root.scrollHeight - innerHeight);
+    if (!gOn) { gOn = true; requestAnimationFrame(gLoop); }
+  };
+  if (fine && !reduce) {
+    addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented || root.classList.contains('intro-on')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      for (var n = e.target; n && n !== document.body && n.nodeType === 1; n = n.parentNode) {
+        if (/(auto|scroll)/.test(getComputedStyle(n).overflowY) && n.scrollHeight > n.clientHeight) return;
+      }
+      e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+      glide((gOn ? gT : scrollY) + d);
+    }, { passive: false });
+    /* a key or grabbing the scrollbar stops the glide where it is */
+    addEventListener('keydown', function () { gOn = false; });
+    addEventListener('mousedown', function () { gOn = false; });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      e.preventDefault();
+      glide(t.getBoundingClientRect().top + scrollY);
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  }
+
   /* the opening */
   var intro = $('.intro');
   var ready = function () { root.classList.add('is-ready'); };
@@ -27,13 +68,16 @@
     addEventListener('wheel', lift, { once: true, passive: true });
   } else { if (intro) intro.remove(); requestAnimationFrame(ready); }
 
+  /* positions read at the start of each frame */
+  var RC = new Map(), rect = function (el) { var r = RC.get(el); if (!r) { r = el.getBoundingClientRect(); RC.set(el, r); } return r; };
+
   /* nav turns solid past the film; the phone bar shows once the hero's buttons are gone */
   var nav = $('[data-nav]'), bar = $('.wa-bar'), hero = $('.hero'), branches = $('#branches');
   var onScroll = function () {
     var y = scrollY, h = hero ? hero.offsetHeight : 600;
     nav.classList.toggle('is-solid', y > 40);
     if (!bar) return;
-    var b = branches ? branches.getBoundingClientRect() : null;
+    var b = branches ? rect(branches) : null;
     var nearBranches = b && b.top < innerHeight && b.bottom > 0;
     bar.classList.toggle('is-on', y > h * .75 && !nearBranches && (!b || b.top > 0));
   };
@@ -57,7 +101,7 @@
   }
   var litWords = function () {
     if (!words.length) return;
-    var r = say.getBoundingClientRect();
+    var r = rect(say);
     var p = clamp((innerHeight * .78 - r.top) / (r.height + innerHeight * .3), 0, 1);
     var n = Math.round(p * words.length);
     words.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
@@ -113,7 +157,7 @@
   /* the thread: a running stitch down the left margin, sewn as far as you have read, a needle at its tip */
   var thread = $('.thread');
   if (thread && !reduce) {
-    var svg = $('svg', thread), sew = $('.thread__sew', thread), mask = $('.thread__mask', thread), needle = $('.thread__needle', thread), len = 0, H = 0;
+    var svg = $('svg', thread), sew = $('.thread__sew', thread), mask = $('.thread__mask', thread), needle = $('.thread__needle', thread), len = 0, H = 0, pts = [], lastAt = -1;
     var build = function () {
       H = document.body.scrollHeight;
       var gut = parseFloat(getComputedStyle(root).getPropertyValue('--gut')) || 80;
@@ -122,13 +166,17 @@
       for (var y = 90, i = 0; y < H; y += step, i++) d += ' Q' + (x0 + (i % 2 ? amp : -amp)) + ' ' + (y + step / 2) + ' ' + x0 + ' ' + (y + step);
       svg.setAttribute('viewBox', '0 0 ' + gut + ' ' + H); svg.style.width = gut + 'px'; svg.style.height = H + 'px';
       sew.setAttribute('d', d); mask.setAttribute('d', d);
-      len = mask.getTotalLength(); mask.style.strokeDasharray = len; drawThread();
+      len = mask.getTotalLength(); mask.style.strokeDasharray = len;
+      pts = []; for (var L = 0; L <= len; L += 6) { var q = mask.getPointAtLength(L); pts.push(q.x, q.y); }
+      lastAt = -1; drawThread();
     };
     var drawThread = function () {
       if (!len) return;
       var at = len * clamp((scrollY + innerHeight * .6) / H, 0, 1);
+      if (Math.abs(at - lastAt) < .5) return; lastAt = at;
       mask.style.strokeDashoffset = len - at;
-      var p = mask.getPointAtLength(at), q = mask.getPointAtLength(Math.max(0, at - 4));
+      var pt = function (L) { var i = Math.min(pts.length / 2 - 2, Math.floor(L / 6)), f = clamp(L / 6 - i, 0, 1); return { x: pts[i * 2] + (pts[i * 2 + 2] - pts[i * 2]) * f, y: pts[i * 2 + 1] + (pts[i * 2 + 3] - pts[i * 2 + 1]) * f }; };
+      var p = pt(at), q = pt(Math.max(0, at - 4));
       needle.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + (Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI - 90) + ')');
     };
     addEventListener('load', build); setTimeout(build, 1500);
@@ -194,7 +242,7 @@
     if (reduce) return;
     var vh = innerHeight;
     if (tapeBox) {
-      var r = tapeBox.getBoundingClientRect();
+      var r = rect(tapeBox);
       if (r.bottom > -100 && r.top < vh + 100) {
         var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
         tapeRuns.forEach(function (o) { o.to = o.dir > 0 ? -200 - p * 900 : -1100 + p * 900; });
@@ -214,24 +262,12 @@
   };
 
 
-  /* services: each pattern piece is drawn by the scroll; the photo inside leans toward the pointer */
-  var svcs = $$('[data-svc]');
-  svcs.forEach(function (it) {
-    if (reduce) { it.style.setProperty('--p', 1); it.classList.add('is-in'); return; }
-    var img = $('.svc__img', it);
-    if (fine && img) {
-      it.addEventListener('pointermove', function (e) {
-        var r = it.getBoundingClientRect();
-        img.style.setProperty('--ix', (((e.clientX - r.left) / r.width - .5) * -18).toFixed(1) + 'px');
-        img.style.setProperty('--iy', (((e.clientY - r.top) / r.height - .5) * -18).toFixed(1) + 'px');
-      });
-      it.addEventListener('pointerleave', function () { img.style.setProperty('--ix', '0px'); img.style.setProperty('--iy', '0px'); });
-    }
-  });
-  if (!reduce && 'IntersectionObserver' in window) {
-    var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); so.unobserve(e.target); } }); }, { threshold: .35 });
-    svcs.forEach(function (it) { so.observe(it); });
-  } else svcs.forEach(function (it) { it.classList.add('is-in'); });
+  /* services: the three ways rise in and stitch their icons; the seam across the top follows the scroll */
+  var waysEl = $('[data-ways]');
+  if (waysEl) {
+    if (reduce || !('IntersectionObserver' in window)) { waysEl.classList.add('is-in'); waysEl.style.setProperty('--wv', 1); }
+    else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { waysEl.classList.add('is-in'); o.disconnect(); } }, { threshold: .2 }).observe(waysEl);
+  }
 
   /* the tailors: the years count up and the rule fills to ten as the section comes in */
   var yrs = $('[data-years]');
@@ -249,13 +285,10 @@
   }
 
   var moveSvc = function () {
-    if (reduce) return;
-    var vh = innerHeight;
-    svcs.forEach(function (it) {
-      var r = it.getBoundingClientRect();
-      if (r.top > vh || r.bottom < 0) { if (r.bottom < 0) it.style.setProperty('--p', 1); return; }
-      it.style.setProperty('--p', clamp((vh * .95 - r.top) / (vh * .7), 0, 1).toFixed(3));
-    });
+    if (reduce || !waysEl) return;
+    var r = rect(waysEl), vh = innerHeight;
+    if (r.top > vh || r.bottom < 0) return;
+    waysEl.style.setProperty('--wv', clamp((vh * .9 - r.top) / (r.height * .75), 0, 1).toFixed(3));
   };
 
 
@@ -278,51 +311,53 @@
       nx.style.transition = 'none'; nx.classList.remove('is-on'); void nx.offsetWidth; nx.style.transition = '';
       cur.classList.add('is-out'); cur.classList.remove('is-on'); nx.classList.add('is-on');
       if (seamEl) { seamEl.classList.remove('is-run'); void seamEl.offsetWidth; seamEl.classList.add('is-run'); }
-    }, 4200);
+    }, 2300);
     if (fine) cover.addEventListener('pointermove', function (e) { cover.style.setProperty('--gx', (((e.clientX / innerWidth) - .5) * 24).toFixed(1) + 'px'); });
   }
 
-  /* the jobs: the gallery slides sideways while the page scrolls down, easing after the scroll */
-  var jobsEl = $('[data-jobs]'), rTrack = jobsEl && $('.jobs__track', jobsEl), rJobs = jobsEl ? $$('.job__pic img', jobsEl) : [], rDist = 0, railX = null, rTo = 0, rLoop = 0;
-  var railWide = function () { return innerWidth > 900 && !reduce; };
-  var railSize = function () {
-    if (!jobsEl) return;
-    if (!railWide()) { jobsEl.style.height = ''; rTrack.style.transform = ''; jobsEl.classList.toggle('is-flat', innerWidth > 900); return; }
-    jobsEl.classList.remove('is-flat');
-    rDist = Math.max(0, rTrack.scrollWidth - innerWidth);
-    jobsEl.style.height = (rDist + innerHeight) + 'px';
+  /* the jobs: a pinned stage. Each step pleats the next photo in strip by strip, lights its name and moves the glow and the ghost word */
+  var stg = $('[data-stage]'), stImgs = stg ? $$('.stage__img', stg) : [], stOn = -1;
+  var stLists = stg ? [$$('.stage__item', stg), $$('.stage__glow i', stg), $$('.stage__ghost span', stg)] : [];
+  var stSet = function (k) {
+    if (k === stOn) return;
+    var was = stOn; stOn = k;
+    stImgs.forEach(function (f, i) { if (i !== k && i !== was) f.classList.remove('is-on', 'is-prev', 'is-back'); });
+    if (was > -1 && stImgs[was]) { stImgs[was].classList.remove('is-on', 'is-back'); stImgs[was].classList.add('is-prev'); }
+    var nf = stImgs[k];
+    if (nf) { nf.classList.remove('is-on', 'is-prev', 'is-back'); void nf.offsetWidth; nf.classList.toggle('is-back', k < was); nf.classList.add('is-on'); }
+    stLists.forEach(function (L) { L.forEach(function (el, i) { el.classList.toggle('is-on', i === k); }); });
   };
-  var railParallax = function () {
-    var vw = innerWidth;
-    rJobs.forEach(function (im) { var r = im.parentNode.getBoundingClientRect(); if (r.right < -50 || r.left > vw + 50) return; im.style.setProperty('--px', (((r.left + r.width / 2) / vw - .5) * -5).toFixed(2) + '%'); });
-  };
-  var railStep = function () {
-    rLoop = 0;
-    if (railX === null) railX = rTo;
-    railX += (rTo - railX) * .1;
-    if (Math.abs(rTo - railX) < .2) railX = rTo; else rLoop = requestAnimationFrame(railStep);
-    rTrack.style.transform = 'translate3d(' + railX.toFixed(2) + 'px,0,0)';
-    railParallax();
-  };
-  var moveRail = function () {
-    if (!jobsEl) return;
-    if (railWide()) {
-      var r = jobsEl.getBoundingClientRect(), p = rDist ? clamp(-r.top / rDist, 0, 1) : 0;
-      rTo = -p * rDist; jobsEl.style.setProperty('--rp', p.toFixed(3));
-      if (!rLoop) rLoop = requestAnimationFrame(railStep);
-    } else {
-      var m = rTrack.scrollWidth - rTrack.clientWidth;
-      jobsEl.style.setProperty('--rp', m > 0 ? (rTrack.scrollLeft / m).toFixed(3) : 0);
-      railParallax();
+  if (stg) {
+    stSet(0);
+    if (reduce || !('IntersectionObserver' in window)) stg.classList.add('is-in');
+    else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { stg.classList.add('is-in'); o.disconnect(); } }, { threshold: .2 }).observe(stg);
+    $$('[data-go]', stg).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var k = +btn.getAttribute('data-go');
+        if (reduce) { stSet(k); return; }
+        var top = stg.getBoundingClientRect().top + scrollY, span = stg.offsetHeight - innerHeight;
+        glide(Math.round(top + span * k / (stImgs.length - 1)) + 2);
+      });
+    });
+    var stFrame = $('.stage__frame', stg);
+    if (fine && stFrame && !reduce) {
+      stFrame.addEventListener('pointermove', function (e) {
+        var b = stFrame.getBoundingClientRect();
+        stFrame.style.setProperty('--sgx', (((e.clientX - b.left) / b.width - .5) * 7).toFixed(2) + 'deg');
+        stFrame.style.setProperty('--sgy', (((e.clientY - b.top) / b.height - .5) * -6).toFixed(2) + 'deg');
+      });
+      stFrame.addEventListener('pointerleave', function () { stFrame.style.setProperty('--sgx', '0deg'); stFrame.style.setProperty('--sgy', '0deg'); });
     }
-  };
-  if (jobsEl) {
-    railSize();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { railSize(); moveRail(); }).observe(rTrack);
-    addEventListener('resize', function () { railSize(); moveRail(); });
-    addEventListener('load', function () { railSize(); moveRail(); });
-    rTrack.addEventListener('scroll', moveRail, { passive: true });
   }
+  var moveStage = function () {
+    if (reduce || !stg) return;
+    var r = rect(stg), vh = innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    var n = stImgs.length - 1, p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1) * n;
+    stg.style.setProperty('--jp', (p / n).toFixed(4));
+    stg.style.setProperty('--jk', p.toFixed(3));
+    stSet(Math.round(p));
+  };
 
   /* v3: scroll-read values for the cover and the bride */
   var storyEl = $('[data-story]');
@@ -331,13 +366,13 @@
     var vh = innerHeight;
     if (cover && scrollY < vh * 1.2) cover.style.setProperty('--hs', clamp(scrollY / vh, 0, 1).toFixed(3));
     if (storyEl) {
-      var r = storyEl.getBoundingClientRect();
+      var r = rect(storyEl);
       if (r.bottom > 0 && r.top < vh) storyEl.style.setProperty('--sp', clamp(-r.top / (r.height - vh), 0, 1).toFixed(3));
     }
   };
 
   var raf = 0;
-  var tick = function () { raf = 0; onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); moveAll(); moveSvc(); moveV3(); moveRail(); };
+  var tick = function () { raf = 0; RC.clear(); [branches, say, tapeBox, waysEl, storyEl, stg].forEach(function (el) { if (el) RC.set(el, el.getBoundingClientRect()); }); onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); moveAll(); moveSvc(); moveV3(); moveStage(); };
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   tick();
 })();

@@ -315,31 +315,59 @@
     if (fine) cover.addEventListener('pointermove', function (e) { cover.style.setProperty('--gx', (((e.clientX / innerWidth) - .5) * 24).toFixed(1) + 'px'); });
   }
 
-  /* the jobs: a pinned stage. Each step pleats the next photo in strip by strip, lights its name and moves the glow and the ghost word */
-  var stg = $('[data-stage]'), stImgs = stg ? $$('.stage__img', stg) : [], stOn = -1;
-  var stLists = stg ? [$$('.stage__item', stg), $$('.stage__glow i', stg), $$('.stage__ghost span', stg)] : [];
+  /* the jobs, one at a time. Scrolling never changes the job, so a hard flick can't skip any. It moves on by itself every
+     five seconds while on screen (the bar fills as it waits, paused while you point at it); a name, a bar, an arrow or a sideways swipe moves exactly one.
+     Each change pleats the next photo in strip by strip, lights its name and moves the glow and the ghost word */
+  var stg = $('[data-stage]'), stImgs = stg ? $$('.stage__img', stg) : [], stOn = -1, stEl = 0;
+  var stSegs = stg ? $$('.stage__seg', stg) : [];
+  var stLists = stg ? [$$('.stage__item', stg), $$('.stage__glow i', stg), $$('.stage__ghost span', stg), stSegs] : [];
   var stSet = function (k) {
     if (k === stOn) return;
-    var was = stOn; stOn = k;
+    var was = stOn; stOn = k; stEl = 0;
     stImgs.forEach(function (f, i) { if (i !== k && i !== was) f.classList.remove('is-on', 'is-prev', 'is-back'); });
     if (was > -1 && stImgs[was]) { stImgs[was].classList.remove('is-on', 'is-back'); stImgs[was].classList.add('is-prev'); }
     var nf = stImgs[k];
     if (nf) { nf.classList.remove('is-on', 'is-prev', 'is-back'); void nf.offsetWidth; nf.classList.toggle('is-back', k < was); nf.classList.add('is-on'); }
     stLists.forEach(function (L) { L.forEach(function (el, i) { el.classList.toggle('is-on', i === k); }); });
+    stSegs.forEach(function (el, i) { el.classList.toggle('is-done', i < k); });
+    stg.style.setProperty('--jk', k);
+    stg.style.setProperty('--jt', reduce ? 1 : 0);
+    stg.style.setProperty('--jp', ((k + (reduce ? 1 : 0)) / stImgs.length).toFixed(4));
   };
-  if (stg) {
+  if (stg && stImgs.length) {
+    var stN = stImgs.length, stDur = 5000, stSeen = false, stHold = false, stLoop = 0, stLast = 0;
+    var stGo = function (k) { stSet((k + stN) % stN); };
     stSet(0);
     if (reduce || !('IntersectionObserver' in window)) stg.classList.add('is-in');
     else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { stg.classList.add('is-in'); o.disconnect(); } }, { threshold: .2 }).observe(stg);
-    $$('[data-go]', stg).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var k = +btn.getAttribute('data-go');
-        if (reduce) { stSet(k); return; }
-        var top = stg.getBoundingClientRect().top + scrollY, span = stg.offsetHeight - innerHeight;
-        glide(Math.round(top + span * k / (stImgs.length - 1)) + 2);
-      });
-    });
-    var stFrame = $('.stage__frame', stg);
+    $$('[data-go]', stg).forEach(function (btn) { btn.addEventListener('click', function () { stGo(+btn.getAttribute('data-go')); }); });
+    $$('[data-step]', stg).forEach(function (btn) { btn.addEventListener('click', function () { stGo(stOn + +btn.getAttribute('data-step')); }); });
+    var stFrame = $('.stage__frame', stg), sx = 0, sy = 0, sOn = false;
+    if (stFrame) {
+      stFrame.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; sOn = true; stHold = true; }, { passive: true });
+      stFrame.addEventListener('touchend', function (e) {
+        stHold = false; if (!sOn) return; sOn = false;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) stGo(stOn + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      stFrame.addEventListener('touchcancel', function () { sOn = false; stHold = false; }, { passive: true });
+    }
+    if (!reduce) {
+      var stRun = function (t) {
+        var dt = stLast ? Math.min(100, t - stLast) : 0; stLast = t;
+        if (!stHold && !document.hidden) stEl += dt;
+        var f = clamp(stEl / stDur, 0, 1);
+        stg.style.setProperty('--jt', f.toFixed(4));
+        stg.style.setProperty('--jp', ((stOn + f) / stN).toFixed(4));
+        if (f >= 1) stGo(stOn + 1);
+        stLoop = stSeen ? requestAnimationFrame(stRun) : 0;
+      };
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+        stSeen = e[0].isIntersecting;
+        if (stSeen && !stLoop) { stLast = 0; stLoop = requestAnimationFrame(stRun); }
+      }, { threshold: .45 }).observe(stFrame || stg);
+      if (fine && stFrame) { stFrame.addEventListener('pointerenter', function () { stHold = true; }); stFrame.addEventListener('pointerleave', function () { stHold = false; }); }
+    }
     if (fine && stFrame && !reduce) {
       stFrame.addEventListener('pointermove', function (e) {
         var b = stFrame.getBoundingClientRect();
@@ -349,15 +377,6 @@
       stFrame.addEventListener('pointerleave', function () { stFrame.style.setProperty('--sgx', '0deg'); stFrame.style.setProperty('--sgy', '0deg'); });
     }
   }
-  var moveStage = function () {
-    if (reduce || !stg) return;
-    var r = rect(stg), vh = innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;
-    var n = stImgs.length - 1, p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1) * n;
-    stg.style.setProperty('--jp', (p / n).toFixed(4));
-    stg.style.setProperty('--jk', p.toFixed(3));
-    stSet(Math.round(p));
-  };
 
   /* v3: scroll-read values for the cover and the bride */
   var storyEl = $('[data-story]');
@@ -372,7 +391,7 @@
   };
 
   var raf = 0;
-  var tick = function () { raf = 0; RC.clear(); [branches, say, tapeBox, waysEl, storyEl, stg].forEach(function (el) { if (el) RC.set(el, el.getBoundingClientRect()); }); onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); moveAll(); moveSvc(); moveV3(); moveStage(); };
+  var tick = function () { raf = 0; RC.clear(); [branches, say, tapeBox, waysEl, storyEl].forEach(function (el) { if (el) RC.set(el, el.getBoundingClientRect()); }); onScroll(); litWords(); if (typeof drawThread === 'function') drawThread(); moveAll(); moveSvc(); moveV3(); };
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   tick();
 })();
